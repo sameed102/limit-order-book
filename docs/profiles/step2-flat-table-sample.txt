@@ -1,0 +1,627 @@
+Analysis of sampling lob_bench (pid 4497) every 1 millisecond
+Process:         lob_bench [4497]
+Path:            /Users/USER/Documents/*/lob_bench
+Load Address:    0x1045bc000
+Identifier:      lob_bench
+Version:         ???
+Code Type:       ARM64
+Parent Process:  zsh [4429]
+Target Type:     live task
+
+Date/Time:       2026-12-09 05:12:34.977 -0700
+Launch Time:     2026-12-09 05:12:34.950 -0700
+OS Version:      macOS 26.6.2 (25G83)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         27.9M
+Physical footprint (peak):  27.9M
+Idle exit:                  untracked
+----
+
+Call graph:
+    174 Thread_10848768: Main Thread
+    + 168 _dyld_start  (in dyld) + 0  [0x1048d49c0]
+    + 4 start  (in dyld) + 6904  [0x18cee448c]
+    + ! 4 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const  (in dyld) + 320  [0x18cee4b30]
+    + !   2 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 3996  [0x18cee5ae8]
+    + !   : 2 dyld4::RuntimeState::notifyDebuggerLoad(std::span<dyld4::Loader const*, 18446744073709551615ul> const&)  (in dyld) + 528  [0x18cef4c8c]
+    + !   :   2 dyld4::ExternallyViewableState::addImages(lsl::Allocator&, lsl::Allocator&, std::span<dyld4::ExternallyViewableState::ImageInfo, 18446744073709551615ul> const&)  (in dyld) + 1084  [0x18ceffc80]
+    + !   :     2 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x18ceff524]
+    + !   :       2 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x18cf45c90]
+    + !   :         2 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x18cf45904]
+    + !   :           2 mach_msg_overwrite  (in dyld) + 244  [0x18cf5f18c]
+    + !   :             2 mach_msg2_internal  (in dyld) + 76  [0x18cf5efe4]
+    + !   :               2 mach_msg2_trap  (in dyld) + 8  [0x18cec572c]
+    + !   1 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 512  [0x18cee4d4c]
+    + !   : 1 dyld4::JustInTimeLoader::makeLaunchLoader(Diagnostics&, dyld4::RuntimeState&)  (in dyld) + 48  [0x18cf074bc]
+    + !   :   1 mach_o::UnsafeHeader::valid(unsigned long long) const  (in dyld) + 248  [0x18cf59168]
+    + !   :     1 mach_o::UnsafeHeader::validSemanticsInstallName(mach_o::Policy const&) const  (in dyld) + 152  [0x18cf595d0]
+    + !   :       1 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld) + 208  [0x18cf5a9a4]
+    + !   :         1 invocation function for block in mach_o::UnsafeHeader::validSemanticsInstallName(mach_o::Policy const&) const  (in dyld) + 52  [0x18cf5abc0]
+    + !   1 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 4184  [0x18cee5ba4]
+    + !     1 dyld4::APIs::runAllInitializersForMain()  (in dyld) + 100  [0x18ced8870]
+    + !       1 dyld4::PrebuiltLoader::runInitializers(dyld4::RuntimeState&) const  (in dyld) + 44  [0x18cf37d44]
+    + !         1 dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const  (in dyld) + 528  [0x18cf0d394]
+    + !           1 dyld3::MachOAnalyzer::forEachInitializer(Diagnostics&, dyld3::MachOAnalyzer::VMAddrConverter const&, void (unsigned int) block_pointer, void const*) const  (in dyld) + 516  [0x18cf1d580]
+    + !             1 mach_o::UnsafeHeader::forEachSection(void (mach_o::UnsafeHeader::SectionInfo const&, bool&) block_pointer) const  (in dyld) + 124  [0x18cf5c24c]
+    + !               1 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld) + 208  [0x18cf5a9a4]
+    + !                 1 invocation function for block in mach_o::UnsafeHeader::forEachSection(void (mach_o::UnsafeHeader::SectionInfo const&, bool&) block_pointer) const  (in dyld) + 312  [0x18cf5dfac]
+    + !                   1 invocation function for block in dyld3::MachOAnalyzer::forEachInitializer(Diagnostics&, dyld3::MachOAnalyzer::VMAddrConverter const&, void (unsigned int) block_pointer, void const*) const  (in dyld) + 320  [0x18cf1da8c]
+    + !                     1 invocation function for block in dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const::$_0::operator()() const  (in dyld) + 180  [0x18cf12a28]
+    + !                       1 libSystem_initializer  (in libSystem.B.dylib) + 204  [0x19d10b328]
+    + !                         1 __malloc_init  (in libsystem_malloc.dylib) + 2524  [0x18d0af8a0]
+    + !                           1 xzm_main_malloc_zone_create  (in libsystem_malloc.dylib) + 7484  [0x18d0cefe8]
+    + !                             1 xzm_reclaim_init  (in libsystem_malloc.dylib) + 84  [0x18d0b3700]
+    + !                               1 mach_vm_reclaim_ring_allocate  (in libsystem_kernel.dylib) + 124  [0x18d27ef38]
+    + !                                 1 mach_vm_deferred_reclamation_buffer_allocate  (in libsystem_kernel.dylib) + 136  [0x18d294070]
+    + !                                   1 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x18d27e5a4]
+    + !                                     1 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x18d26bc34]
+    + 1 start  (in dyld) + 4700  [0x1048efbf0]
+    + ! 1 dyld4::ExternallyViewableState::createMinimalInfo(lsl::Allocator&, unsigned long long, char const*, unsigned long long, char const*, DyldSharedCache const*)  (in dyld) + 2116  [0x10490ac54]
+    + !   1 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x10490b524]
+    + !     1 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x104951c90]
+    + !       1 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x104951904]
+    + !         1 mach_msg_overwrite  (in dyld) + 244  [0x10496b18c]
+    + !           1 mach_msg2_internal  (in dyld) + 76  [0x10496afe4]
+    + !             1 mach_msg2_trap  (in dyld) + 8  [0x1048d172c]
+    + 1 start  (in dyld) + 6008  [0x1048f010c]
+    +   1 dyld4::ExternallyViewableState::createMinimalInfo(lsl::Allocator&, unsigned long long, char const*, unsigned long long, char const*, DyldSharedCache const*)  (in dyld) + 2116  [0x10490ac54]
+    +     1 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x10490b524]
+    +       1 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x104951c90]
+    +         1 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x104951904]
+    +           1 mach_msg_overwrite  (in dyld) + 244  [0x10496b18c]
+    +             1 mach_msg2_internal  (in dyld) + 76  [0x10496afe4]
+    +               1 mach_msg2_trap  (in dyld) + 8  [0x1048d172c]
+    5979 Thread_10848768   DispatchQueue_1: com.apple.main-thread  (serial)
+      5979 start  (in dyld) + 6992  [0x18cee44e4]
+        5904 main  (in lob_bench) + 3044  [0x1045bd9e4]  bench.cpp:170
+        ! 2908 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 540  [0x1045be878]  bench.cpp:61
+        ! : 1064 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 348,116,...  [0x1045c3e58,0x1045c3d70,...]  order_book.cpp:132
+        ! : 388 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x1045c3730]  order_book.cpp:84
+        ! : | 61 ???  (in lob_bench)  load address 0x1045bc000 + 0x79d8  [0x1045c39d8]
+        ! : | 52 ???  (in lob_bench)  load address 0x1045bc000 + 0x79b8  [0x1045c39b8]
+        ! : | 48 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b5c  [0x1045c3b5c]
+        ! : | 32 ???  (in lob_bench)  load address 0x1045bc000 + 0x7980  [0x1045c3980]
+        ! : | 30 ???  (in lob_bench)  load address 0x1045bc000 + 0x78e8  [0x1045c38e8]
+        ! : | 27 ???  (in lob_bench)  load address 0x1045bc000 + 0x79a4  [0x1045c39a4]
+        ! : | 23 ???  (in lob_bench)  load address 0x1045bc000 + 0x7cd0  [0x1045c3cd0]
+        ! : | 21 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c34  [0x1045c3c34]
+        ! : | 11 ???  (in lob_bench)  load address 0x1045bc000 + 0x79e0  [0x1045c39e0]
+        ! : | 11 ???  (in lob_bench)  load address 0x1045bc000 + 0x7a00  [0x1045c3a00]
+        ! : | 9 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b54  [0x1045c3b54]
+        ! : | 7 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c84  [0x1045c3c84]
+        ! : | 6 ???  (in lob_bench)  load address 0x1045bc000 + 0x7a2c  [0x1045c3a2c]
+        ! : | 6 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b74  [0x1045c3b74]
+        ! : | 6 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b78  [0x1045c3b78]
+        ! : | 5 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c7c  [0x1045c3c7c]
+        ! : | 4 ???  (in lob_bench)  load address 0x1045bc000 + 0x7958  [0x1045c3958]
+        ! : | + 2 _xzm_free  (in libsystem_malloc.dylib) + 28,352  [0x18d0cc134,0x18d0cc278]
+        ! : | + 1 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 0  [0x1045c5fe8]
+        ! : | + 1 _free  (in libsystem_malloc.dylib) + 96  [0x18d0dbd30]
+        ! : | 4 ???  (in lob_bench)  load address 0x1045bc000 + 0x7ba0  [0x1045c3ba0]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x79d4  [0x1045c39d4]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b94  [0x1045c3b94]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7bd4  [0x1045c3bd4]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7bfc  [0x1045c3bfc]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7950  [0x1045c3950]
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 124  [0x1045c2fac]  __tree:358
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 84  [0x1045c2f84]  __tree:492
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x79b4  [0x1045c39b4]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c28  [0x1045c3c28]
+        ! : | 2 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18d0cc730]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7a04  [0x1045c3a04]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b4c  [0x1045c3b4c]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c08  [0x1045c3c08]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c14  [0x1045c3c14]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c54  [0x1045c3c54]
+        ! : 357 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x1045c370c]  order_book.cpp:85
+        ! : | 65 ???  (in lob_bench)  load address 0x1045bc000 + 0x79d8  [0x1045c39d8]
+        ! : | 50 ???  (in lob_bench)  load address 0x1045bc000 + 0x79b8  [0x1045c39b8]
+        ! : | 40 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b5c  [0x1045c3b5c]
+        ! : | 33 ???  (in lob_bench)  load address 0x1045bc000 + 0x7980  [0x1045c3980]
+        ! : | 24 ???  (in lob_bench)  load address 0x1045bc000 + 0x79a4  [0x1045c39a4]
+        ! : | 23 ???  (in lob_bench)  load address 0x1045bc000 + 0x78e8  [0x1045c38e8]
+        ! : | 18 ???  (in lob_bench)  load address 0x1045bc000 + 0x7cd0  [0x1045c3cd0]
+        ! : | 16 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c34  [0x1045c3c34]
+        ! : | 12 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c7c  [0x1045c3c7c]
+        ! : | 11 ???  (in lob_bench)  load address 0x1045bc000 + 0x79e0  [0x1045c39e0]
+        ! : | 8 ???  (in lob_bench)  load address 0x1045bc000 + 0x7a00  [0x1045c3a00]
+        ! : | 7 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b54  [0x1045c3b54]
+        ! : | 6 ???  (in lob_bench)  load address 0x1045bc000 + 0x79d4  [0x1045c39d4]
+        ! : | 5 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b74  [0x1045c3b74]
+        ! : | 4 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b78  [0x1045c3b78]
+        ! : | 4 ???  (in lob_bench)  load address 0x1045bc000 + 0x7bd4  [0x1045c3bd4]
+        ! : | 4 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c84  [0x1045c3c84]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7958  [0x1045c3958]
+        ! : | + 3 _xzm_free  (in libsystem_malloc.dylib) + 320,684  [0x18d0cc258,0x18d0cc3c4]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7ba0  [0x1045c3ba0]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7bfc  [0x1045c3bfc]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c14  [0x1045c3c14]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x78ec  [0x1045c38ec]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7a2c  [0x1045c3a2c]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b94  [0x1045c3b94]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c5c  [0x1045c3c5c]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7950  [0x1045c3950]
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 96  [0x1045c2f90]  __tree:347
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x79b4  [0x1045c39b4]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7a04  [0x1045c3a04]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b44  [0x1045c3b44]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c08  [0x1045c3c08]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c54  [0x1045c3c54]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c98  [0x1045c3c98]
+        ! : 155 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 648,608  [0x1045c3718,0x1045c36f0]  order_book.cpp:84
+        ! : 147 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 80,96,...  [0x1045c44a8,0x1045c44b8,...]  order_book.cpp:149
+        ! : 130 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 612  [0x1045c36f4]  order_book.cpp:85
+        ! : 81 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 44,48,...  [0x1045c3d28,0x1045c3d2c,...]  order_book.cpp:123
+        ! : 77 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 656,1044,...  [0x1045c46e8,0x1045c486c,...]  order_book.cpp:162
+        ! : 52 lob::OrderBook::alloc_node()  (in lob_bench) + 68  [0x1045c4088]  order_book.cpp:103
+        ! : 51 ???  (in lob_bench)  load address 0x1045bc000 + 0x7ce8  [0x1045c3ce8]
+        ! : 40 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 464  [0x1045c3ecc]  order_book.cpp:132
+        ! : | 25 lob::OrderBook::alloc_node()  (in lob_bench) + 20  [0x1045c4058]  order_book.cpp:96
+        ! : | 14 lob::OrderBook::alloc_node()  (in lob_bench) + 0  [0x1045c4044]  order_book.cpp:95
+        ! : | 1 lob::OrderBook::alloc_node()  (in lob_bench) + 56  [0x1045c407c]  order_book.cpp:103
+        ! : 36 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 12,16,...  [0x1045c349c,0x1045c34a0,...]  order_book.cpp:70
+        ! : 33 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 252,240  [0x1045c4554,0x1045c4548]  order_book.cpp:157
+        ! : 32 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 680  [0x1045c3738]  order_book.cpp:88
+        ! : 30 ???  (in lob_bench)  load address 0x1045bc000 + 0x78d4  [0x1045c38d4]
+        ! : 29 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 44,48  [0x1045c34bc,0x1045c34c0]  order_book.cpp:72
+        ! : 29 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 224  [0x1045c4538]  order_book.cpp:153
+        ! : 28 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 232  [0x1045c3de4]  order_book.cpp:132
+        ! : | 19 lob::OrderBook::alloc_node()  (in lob_bench) + 20  [0x1045c4058]  order_book.cpp:96
+        ! : | 9 lob::OrderBook::alloc_node()  (in lob_bench) + 0  [0x1045c4044]  order_book.cpp:95
+        ! : 26 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1144  [0x1045c48d0]  order_book.cpp:168
+        ! : 20 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 644  [0x1045c46dc]  order_book.cpp:0
+        ! : 15 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1092,1120,...  [0x1045c489c,0x1045c48b8,...]  order_book.cpp:164
+        ! : 10 ???  (in lob_bench)  load address 0x1045bc000 + 0x78bc  [0x1045c38bc]
+        ! : 10 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 24  [0x1045c4470]  order_book.cpp:148
+        ! : 9 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 76  [0x1045c34dc]  order_book.cpp:76
+        ! : 9 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1408  [0x1045c49d8]  order_book.cpp:169
+        ! : 8 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1084  [0x1045c4894]  order_book.cpp:163
+        ! : 7 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 208  [0x1045c3dcc]  order_book.cpp:132
+        ! : | 4 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 48  [0x1045c2a78]  __tree:281
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 100  [0x1045c2aac]  __tree:282
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 108  [0x1045c2ab4]  __tree:283
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 160  [0x1045c2ae8]  __tree:290
+        ! : 6 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 148  [0x1045c3d90]  order_book.cpp:132
+        ! : | 6 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   6 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 12,256,...  [0x18d0d0f48,0x18d0d103c,...]
+        ! : 4 ???  (in lob_bench)  load address 0x1045bc000 + 0x78d0  [0x1045c38d0]
+        ! : 4 ???  (in lob_bench)  load address 0x1045bc000 + 0x7ce4  [0x1045c3ce4]
+        ! : 4 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 440  [0x1045c3eb4]  order_book.cpp:132
+        ! : | 3 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 48  [0x1045c2a78]  __tree:281
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 464  [0x1045c2c18]  __tree:323
+        ! : 3 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 72  [0x1045c34d8]  order_book.cpp:74
+        ! : 3 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1032  [0x1045c3898]  order_book.cpp:93
+        ! : 3 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 380  [0x1045c3e78]  order_book.cpp:132
+        ! : | 3 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 256,420  [0x18d0d103c,0x18d0d10e0]
+        ! : |   1 malloc_type_malloc  (in libsystem_malloc.dylib) + 44  [0x18d0bf05c]
+        ! : 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7ce0  [0x1045c3ce0]
+        ! : 2 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1136  [0x1045c48c8]  order_book.cpp:164
+        ! : | 2 std::vector<lob::Event>::push_back[abi:nqe210106](lob::Event&&)  (in lob_bench) + 12,28  [0x1045c0e48,0x1045c0e58]  vector.h:457
+        ! : 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7cdc  [0x1045c3cdc]
+        ! : 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7cf0  [0x1045c3cf0]
+        ! : 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x1045c370c]  order_book.cpp:0
+        ! : 1 std::vector<lob::Event>::push_back[abi:nqe210106](lob::Event&&)  (in lob_bench) + 84  [0x1045c0e90]  vector.h:457
+        ! 1032 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 340  [0x1045be7b0]  bench.cpp:57
+        ! : 391 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 116,348,...  [0x1045c3d70,0x1045c3e58,...]  order_book.cpp:132
+        ! : 127 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x1045c3730]  order_book.cpp:84
+        ! : | 23 ???  (in lob_bench)  load address 0x1045bc000 + 0x79d8  [0x1045c39d8]
+        ! : | 16 ???  (in lob_bench)  load address 0x1045bc000 + 0x7980  [0x1045c3980]
+        ! : | 15 ???  (in lob_bench)  load address 0x1045bc000 + 0x79b8  [0x1045c39b8]
+        ! : | 14 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b5c  [0x1045c3b5c]
+        ! : | 13 ???  (in lob_bench)  load address 0x1045bc000 + 0x79a4  [0x1045c39a4]
+        ! : | 12 ???  (in lob_bench)  load address 0x1045bc000 + 0x78e8  [0x1045c38e8]
+        ! : | 9 ???  (in lob_bench)  load address 0x1045bc000 + 0x7cd0  [0x1045c3cd0]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7ba0  [0x1045c3ba0]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c34  [0x1045c3c34]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c7c  [0x1045c3c7c]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x79d4  [0x1045c39d4]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x79e0  [0x1045c39e0]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7a00  [0x1045c3a00]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b54  [0x1045c3b54]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b78  [0x1045c3b78]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x79b4  [0x1045c39b4]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7a2c  [0x1045c3a2c]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b94  [0x1045c3b94]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c14  [0x1045c3c14]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c28  [0x1045c3c28]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c54  [0x1045c3c54]
+        ! : 115 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x1045c370c]  order_book.cpp:85
+        ! : | 18 ???  (in lob_bench)  load address 0x1045bc000 + 0x7980  [0x1045c3980]
+        ! : | 17 ???  (in lob_bench)  load address 0x1045bc000 + 0x79a4  [0x1045c39a4]
+        ! : | 16 ???  (in lob_bench)  load address 0x1045bc000 + 0x79d8  [0x1045c39d8]
+        ! : | 14 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b5c  [0x1045c3b5c]
+        ! : | 10 ???  (in lob_bench)  load address 0x1045bc000 + 0x79b8  [0x1045c39b8]
+        ! : | 6 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c34  [0x1045c3c34]
+        ! : | 4 ???  (in lob_bench)  load address 0x1045bc000 + 0x78e8  [0x1045c38e8]
+        ! : | 4 ???  (in lob_bench)  load address 0x1045bc000 + 0x79e0  [0x1045c39e0]
+        ! : | 4 ???  (in lob_bench)  load address 0x1045bc000 + 0x7a2c  [0x1045c3a2c]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b54  [0x1045c3b54]
+        ! : | 3 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b74  [0x1045c3b74]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7958  [0x1045c3958]
+        ! : | + 1 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x1045c5fec]
+        ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7a00  [0x1045c3a00]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7bd4  [0x1045c3bd4]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c5c  [0x1045c3c5c]
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c84  [0x1045c3c84]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7950  [0x1045c3950]
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 700  [0x1045c31ec]  __tree:0
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x79b4  [0x1045c39b4]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b78  [0x1045c3b78]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b94  [0x1045c3b94]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7ba0  [0x1045c3ba0]
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7cd0  [0x1045c3cd0]
+        ! : 66 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 80,96,...  [0x1045c44a8,0x1045c44b8,...]  order_book.cpp:149
+        ! : 52 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 612  [0x1045c36f4]  order_book.cpp:85
+        ! : 40 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 648,608  [0x1045c3718,0x1045c36f0]  order_book.cpp:84
+        ! : 24 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 44,48,...  [0x1045c3d28,0x1045c3d2c,...]  order_book.cpp:123
+        ! : 23 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 656,660,...  [0x1045c46e8,0x1045c46ec,...]  order_book.cpp:162
+        ! : 21 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 232  [0x1045c3de4]  order_book.cpp:132
+        ! : | 12 lob::OrderBook::alloc_node()  (in lob_bench) + 20  [0x1045c4058]  order_book.cpp:96
+        ! : | 5 lob::OrderBook::alloc_node()  (in lob_bench) + 0  [0x1045c4044]  order_book.cpp:95
+        ! : | 3 lob::OrderBook::alloc_node()  (in lob_bench) + 76  [0x1045c4090]  order_book.cpp:101
+        ! : | 1 lob::OrderBook::alloc_node()  (in lob_bench) + 48  [0x1045c4074]  order_book.cpp:98
+        ! : 18 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 44  [0x1045c34bc]  order_book.cpp:72
+        ! : 18 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 464  [0x1045c3ecc]  order_book.cpp:132
+        ! : | 9 lob::OrderBook::alloc_node()  (in lob_bench) + 20  [0x1045c4058]  order_book.cpp:96
+        ! : | 3 lob::OrderBook::alloc_node()  (in lob_bench) + 76  [0x1045c4090]  order_book.cpp:101
+        ! : | 3 lob::OrderBook::alloc_node()  (in lob_bench) + 0  [0x1045c4044]  order_book.cpp:95
+        ! : | 1 lob::OrderBook::alloc_node()  (in lob_bench) + 220  [0x1045c4120]  order_book.cpp:101
+        ! : | + 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | +   1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18d0d27e4]
+        ! : | +     1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 584  [0x18d0d31c4]
+        ! : | +       1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 116  [0x18d0d395c]
+        ! : | 1 lob::OrderBook::alloc_node()  (in lob_bench) + 260  [0x1045c4148]  order_book.cpp:101
+        ! : | + 1 _platform_memmove  (in libsystem_platform.dylib) + 88  [0x18d2b93b8]
+        ! : | 1 lob::OrderBook::alloc_node()  (in lob_bench) + 48  [0x1045c4074]  order_book.cpp:98
+        ! : 15 lob::OrderBook::alloc_node()  (in lob_bench) + 68,324,...  [0x1045c4088,0x1045c4188,...]  order_book.cpp:103
+        ! : 14 ???  (in lob_bench)  load address 0x1045bc000 + 0x7ce8  [0x1045c3ce8]
+        ! : 14 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 16,12,...  [0x1045c34a0,0x1045c349c,...]  order_book.cpp:70
+        ! : 14 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 732  [0x1045c3fd8]  order_book.cpp:132
+        ! : | 6 lob::IdTable::grow()  (in lob_bench) + 144  [0x1045c5a3c]  id_table.h:83
+        ! : | 6 lob::IdTable::grow()  (in lob_bench) + 168,140,...  [0x1045c5a54,0x1045c5a38,...]  id_table.h:84
+        ! : | 2 lob::IdTable::grow()  (in lob_bench) + 76  [0x1045c59f8]  id_table.h:82
+        ! : |   2 std::vector<lob::IdTable::Slot>::assign(unsigned long, lob::IdTable::Slot const&)  (in lob_bench) + 156  [0x1045c5b64]  vector.h:1091
+        ! : 12 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 252,240  [0x1045c4554,0x1045c4548]  order_book.cpp:157
+        ! : 11 ???  (in lob_bench)  load address 0x1045bc000 + 0x78bc  [0x1045c38bc]
+        ! : 11 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 680,684  [0x1045c3738,0x1045c373c]  order_book.cpp:88
+        ! : 8 ???  (in lob_bench)  load address 0x1045bc000 + 0x78d4  [0x1045c38d4]
+        ! : 8 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1144  [0x1045c48d0]  order_book.cpp:168
+        ! : 6 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 644  [0x1045c46dc]  order_book.cpp:0
+        ! : 5 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 224  [0x1045c4538]  order_book.cpp:153
+        ! : 4 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 148  [0x1045c3d90]  order_book.cpp:132
+        ! : | 4 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 272,364  [0x18d0d104c,0x18d0d10a8]
+        ! : |   1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212  [0x18d0cb230]
+        ! : |   1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8  [0x18d0cb958]
+        ! : 2 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 208  [0x1045c3dcc]  order_book.cpp:132
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 160  [0x1045c2ae8]  __tree:290
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 464  [0x1045c2c18]  __tree:323
+        ! : 2 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 380  [0x1045c3e78]  order_book.cpp:132
+        ! : | 2 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 336  [0x18d0cbaa0]
+        ! : |   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 536  [0x18d0d1154]
+        ! : 2 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 0,24  [0x1045c4458,0x1045c4470]  order_book.cpp:148
+        ! : 2 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1092  [0x1045c489c]  order_book.cpp:164
+        ! : 2 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1408  [0x1045c49d8]  order_book.cpp:169
+        ! : 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x78d0  [0x1045c38d0]
+        ! : 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 76  [0x1045c34dc]  order_book.cpp:76
+        ! : 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 692  [0x1045c3744]  order_book.cpp:89
+        ! : 1 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 440  [0x1045c3eb4]  order_book.cpp:132
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 48  [0x1045c2a78]  __tree:281
+        ! : 1 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1136  [0x1045c48c8]  order_book.cpp:164
+        ! :   1 std::vector<lob::Event>::push_back[abi:nqe210106](lob::Event&&)  (in lob_bench) + 8  [0x1045c0e44]  vector.h:457
+        ! 543 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 432,516,...  [0x1045be80c,0x1045be860,...]  bench.cpp:61
+        ! 451 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 452  [0x1045be820]  bench.cpp:61
+        ! : 196 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 560  [0x1045c4c78]  order_book.cpp:180
+        ! : | 65 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 60,32,...  [0x1045c4284,0x1045c4268,...]  order_book.cpp:139
+        ! : | 40 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 560  [0x1045c4c78]  order_book.cpp:180
+        ! : | + 28 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 120,92  [0x1045c42c0,0x1045c42a4]  order_book.cpp:139
+        ! : | + 9 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 224,320,...  [0x1045c4328,0x1045c4388,...]  order_book.cpp:141
+        ! : | + 3 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 104  [0x1045c42b0]  order_book.cpp:140
+        ! : | 33 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 72  [0x1045c4290]  order_book.cpp:119
+        ! : | 28 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 520,516  [0x1045c4450,0x1045c444c]  order_book.cpp:144
+        ! : | 24 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 0  [0x1045c4248]  order_book.cpp:136
+        ! : | 5 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 472  [0x1045c4420]  order_book.cpp:141
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 712  [0x1045c31f8]  __tree:365
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 216  [0x1045c3008]  __tree:370
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 248  [0x1045c3028]  __tree:373
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 556  [0x1045c315c]  __tree:420
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 928  [0x1045c32d0]  __tree:442
+        ! : | 1 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 20  [0x1045c425c]  order_book.cpp:138
+        ! : 132 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 660,576,...  [0x1045c4cdc,0x1045c4c88,...]  order_book.cpp:181
+        ! : 64 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 84,64,...  [0x1045c4a9c,0x1045c4a88,...]  order_book.cpp:173
+        ! : 32 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 184,176  [0x1045c4b00,0x1045c4af8]  order_book.cpp:179
+        ! : 24 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 24,0  [0x1045c4a60,0x1045c4a48]  order_book.cpp:172
+        ! : 3 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 148  [0x1045c4adc]  order_book.cpp:174
+        ! 203 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 568  [0x1045be894]  bench.cpp:61
+        ! : 95 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1612  [0x1045c5488]  order_book.cpp:213
+        ! : | 52 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 88,116,...  [0x1045c3d54,0x1045c3d70,...]  order_book.cpp:132
+        ! : | 12 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 648,608  [0x1045c3718,0x1045c36f0]  order_book.cpp:84
+        ! : | 10 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 612  [0x1045c36f4]  order_book.cpp:85
+        ! : | 5 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x1045c370c]  order_book.cpp:85
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x78e8  [0x1045c38e8]
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7980  [0x1045c3980]
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x79a4  [0x1045c39a4]
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7b74  [0x1045c3b74]
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7cd0  [0x1045c3cd0]
+        ! : | 4 lob::OrderBook::alloc_node()  (in lob_bench) + 68  [0x1045c4088]  order_book.cpp:103
+        ! : | 3 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 44  [0x1045c34bc]  order_book.cpp:72
+        ! : | 3 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x1045c3730]  order_book.cpp:84
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x78e8  [0x1045c38e8]
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7980  [0x1045c3980]
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x79a4  [0x1045c39a4]
+        ! : | 2 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 44  [0x1045c3d28]  order_book.cpp:123
+        ! : | 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 20  [0x1045c34a4]  order_book.cpp:70
+        ! : | 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 72  [0x1045c34d8]  order_book.cpp:74
+        ! : | 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 680  [0x1045c3738]  order_book.cpp:88
+        ! : | 1 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 232  [0x1045c3de4]  order_book.cpp:132
+        ! : |   1 lob::OrderBook::alloc_node()  (in lob_bench) + 20  [0x1045c4058]  order_book.cpp:96
+        ! : 32 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 200  [0x1045c4f04]  order_book.cpp:200
+        ! : 27 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 212  [0x1045c4f10]  order_book.cpp:209
+        ! : 14 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 224  [0x1045c4f1c]  order_book.cpp:210
+        ! : | 7 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 60,32  [0x1045c4284,0x1045c4268]  order_book.cpp:139
+        ! : | 6 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 224  [0x1045c4f1c]  order_book.cpp:210
+        ! : | + 3 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 144,172,...  [0x1045c42d8,0x1045c42f4,...]  order_book.cpp:141
+        ! : | + 2 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 120  [0x1045c42c0]  order_book.cpp:139
+        ! : | + 1 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 104  [0x1045c42b0]  order_book.cpp:140
+        ! : | 1 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 0  [0x1045c4248]  order_book.cpp:136
+        ! : 8 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 88,104,...  [0x1045c4e94,0x1045c4ea4,...]  order_book.cpp:185
+        ! : 8 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 372,244,...  [0x1045c4fb0,0x1045c4f30,...]  order_book.cpp:211
+        ! : 7 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 24,0  [0x1045c4e54,0x1045c4e3c]  order_book.cpp:184
+        ! : 3 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 168  [0x1045c4ee4]  order_book.cpp:194
+        ! : 3 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1356  [0x1045c5388]  order_book.cpp:212
+        ! : 2 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 732  [0x1045c376c]  order_book.cpp:89
+        ! : 2 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1584  [0x1045c546c]  order_book.cpp:213
+        ! : 2 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 824,828  [0x1045c4034,0x1045c4038]  order_book.cpp:133
+        ! 186 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 252,316,...  [0x1045be758,0x1045be798,...]  bench.cpp:57
+        ! 158 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 272  [0x1045be76c]  bench.cpp:57
+        ! : 55 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 560  [0x1045c4c78]  order_book.cpp:180
+        ! : | 14 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 560  [0x1045c4c78]  order_book.cpp:180
+        ! : | + 8 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 120  [0x1045c42c0]  order_book.cpp:139
+        ! : | + 6 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 320,144,...  [0x1045c4388,0x1045c42d8,...]  order_book.cpp:141
+        ! : | 13 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 60,32  [0x1045c4284,0x1045c4268]  order_book.cpp:139
+        ! : | 13 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 516,520  [0x1045c444c,0x1045c4450]  order_book.cpp:144
+        ! : | 9 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 72  [0x1045c4290]  order_book.cpp:119
+        ! : | 5 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 0  [0x1045c4248]  order_book.cpp:136
+        ! : | 1 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 480  [0x1045c4428]  order_book.cpp:141
+        ! : |   1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : |     1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18d0e387c]
+        ! : 53 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 660,576,...  [0x1045c4cdc,0x1045c4c88,...]  order_book.cpp:181
+        ! : 28 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 84,64,...  [0x1045c4a9c,0x1045c4a88,...]  order_book.cpp:173
+        ! : 14 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 0,24,...  [0x1045c4a48,0x1045c4a60,...]  order_book.cpp:172
+        ! : 6 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 184,172,...  [0x1045c4b00,0x1045c4af4,...]  order_book.cpp:179
+        ! : 2 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 148  [0x1045c4adc]  order_book.cpp:174
+        ! 94 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1424,1412,...  [0x1045c49e8,0x1045c49dc,...]  order_book.cpp:169
+        ! 71 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 992,980,...  [0x1045c4e28,0x1045c4e1c,...]  order_book.cpp:182
+        ! 67 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 828,832,...  [0x1045c4038,0x1045c403c,...]  order_book.cpp:133
+        ! 60 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 368  [0x1045be7cc]  bench.cpp:57
+        ! : 31 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1612  [0x1045c5488]  order_book.cpp:213
+        ! : | 17 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 88,320,...  [0x1045c3d54,0x1045c3e3c,...]  order_book.cpp:132
+        ! : | 4 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x1045c3730]  order_book.cpp:84
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x78e8  [0x1045c38e8]
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x79a4  [0x1045c39a4]
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x79b8  [0x1045c39b8]
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x7c34  [0x1045c3c34]
+        ! : | 4 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 648  [0x1045c3718]  order_book.cpp:84
+        ! : | 2 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 612  [0x1045c36f4]  order_book.cpp:85
+        ! : | 1 lob::OrderBook::alloc_node()  (in lob_bench) + 68  [0x1045c4088]  order_book.cpp:103
+        ! : | 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 44  [0x1045c34bc]  order_book.cpp:72
+        ! : | 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x1045c370c]  order_book.cpp:85
+        ! : | + 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x79ac  [0x1045c39ac]
+        ! : | 1 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 44  [0x1045c3d28]  order_book.cpp:123
+        ! : 7 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 212  [0x1045c4f10]  order_book.cpp:209
+        ! : 6 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 88,104,...  [0x1045c4e94,0x1045c4ea4,...]  order_book.cpp:185
+        ! : 5 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 200  [0x1045c4f04]  order_book.cpp:200
+        ! : 2 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 168  [0x1045c4ee4]  order_book.cpp:194
+        ! : 2 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 372  [0x1045c4fb0]  order_book.cpp:211
+        ! : 2 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1584  [0x1045c546c]  order_book.cpp:213
+        ! : 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 732  [0x1045c376c]  order_book.cpp:89
+        ! : 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1040  [0x1045c38a0]  order_book.cpp:93
+        ! : 1 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1276  [0x1045c5338]  order_book.cpp:204
+        ! : 1 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 224  [0x1045c4f1c]  order_book.cpp:210
+        ! : | 1 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 60  [0x1045c4284]  order_book.cpp:139
+        ! : 1 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1356  [0x1045c5388]  order_book.cpp:212
+        ! 50 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 472,480,...  [0x1045be834,0x1045be83c,...]  bench.cpp:59
+        ! 33 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1628,1616,...  [0x1045c5498,0x1045c548c,...]  order_book.cpp:214
+        ! 28 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 732  [0x1045c376c]  order_book.cpp:89
+        ! 15 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1052,1048  [0x1045c38ac,0x1045c38a8]  order_book.cpp:93
+        ! 2 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 568  [0x1045c4690]  order_book.cpp:170
+        ! 1 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 200  [0x1045be724]  bench.cpp:56
+        ! 1 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 452  [0x1045be820]  bench.cpp:62
+        ! 1 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 580  [0x1045be8a0]  bench.cpp:64
+        !   1 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18d1c46f0]
+        !     1 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d14bd60]
+        !       1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d13e16c]
+        !         1 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x18d26c084]
+        38 main  (in lob_bench) + 960  [0x1045bd1c0]  bench.cpp:141
+        ! 12 lob::bench::RealisticFlow::generate(unsigned long, lob::bench::FlowStats&)  (in lob_bench) + 224  [0x1045bdda8]  realistic_flow.h:36
+        ! : 3 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 100,208,...  [0x1045c1310,0x1045c137c,...]  order_book.cpp:99
+        ! : 2 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x1045c0cb0]  order_book.cpp:81
+        ! : | 2 ???  (in lob_bench)  load address 0x1045bc000 + 0x51b4  [0x1045c11b4]
+        ! : |   1 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18d0cc730]
+        ! : |   1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__erase_unique<unsigned long long>(unsigned long long const&)  (in lob_bench) + 284  [0x1045c347c]  __hash_table:1917
+        ! : |     1 _xzm_free  (in libsystem_malloc.dylib) + 1240  [0x18d0cc5f0]
+        ! : 2 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 552  [0x1045c14d4]  order_book.cpp:99
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 108  [0x1045c2c88]  __hash_table:0
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x1045c2d2c]  __hash_table:1586
+        ! : |   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |     1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212  [0x18d0cb230]
+        ! : 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x5298  [0x1045c1298]
+        ! : 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 648  [0x1045c0c98]  order_book.cpp:81
+        ! : 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x1045c0c8c]  order_book.cpp:82
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x5040  [0x1045c1040]
+        ! : 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 44  [0x1045c12d8]  order_book.cpp:92
+        ! : 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x1045c13d8]  order_book.cpp:99
+        ! :   1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x1045c2d2c]  __hash_table:1586
+        ! :     1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! :       1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 164  [0x18d0d0fe0]
+        ! 8 lob::bench::RealisticFlow::generate(unsigned long, lob::bench::FlowStats&)  (in lob_bench) + 172  [0x1045bdd74]  realistic_flow.h:34
+        ! : 6 lob::bench::RealisticFlow::next()  (in lob_bench) + 668,848,...  [0x1045bf304,0x1045bf3b8,...]  realistic_flow.h:80
+        ! : 1 lob::bench::RealisticFlow::next()  (in lob_bench) + 1112  [0x1045bf4c0]  realistic_flow.h:86
+        ! : 1 lob::bench::RealisticFlow::passive(lob::Side, lob::OrderType)  (in lob_bench) + 256  [0x1045bfd70]  realistic_flow.h:65
+        ! 8 lob::bench::RealisticFlow::generate(unsigned long, lob::bench::FlowStats&)  (in lob_bench) + 244  [0x1045bddbc]  realistic_flow.h:36
+        ! : 5 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 880  [0x1045c2124]  order_book.cpp:147
+        ! : | 4 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 176,76,...  [0x1045c15a8,0x1045c1544,...]  order_book.cpp:110
+        ! : | 1 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 292  [0x1045c161c]  order_book.cpp:110
+        ! : |   1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : |     1 _platform_memset  (in libsystem_platform.dylib) + 180  [0x18d2b9144]
+        ! : 2 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 912  [0x1045c2144]  order_book.cpp:148
+        ! : | 1 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : |   1 __bzero  (in libsystem_platform.dylib) + 0  [0x18d2b9030]
+        ! : 1 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 172  [0x1045c1e60]  order_book.cpp:140
+        ! 7 lob::bench::RealisticFlow::generate(unsigned long, lob::bench::FlowStats&)  (in lob_bench) + 288  [0x1045bdde8]  realistic_flow.h:37
+        ! : 2 lob::bench::RealisticFlow::observe(lob::test::Op const&, std::vector<lob::Event> const&, lob::bench::FlowStats&)  (in lob_bench) + 912  [0x1045bfba8]  realistic_flow.h:0
+        ! : | 2 lob::bench::RealisticFlow::add(lob::bench::RealisticFlow::Live const&)  (in lob_bench) + 80  [0x1045c0064]  realistic_flow.h:152
+        ! : |   2 std::__hash_table<std::__hash_value_type<unsigned long long, unsigned long>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x1045c03d8]  __hash_table:1586
+        ! : |     2 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |       2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88  [0x18d0d0f94]
+        ! : 2 lob::bench::RealisticFlow::remove(unsigned long long)  (in lob_bench) + 272  [0x1045c024c]  realistic_flow.h:159
+        ! : | 1 _free  (in libsystem_malloc.dylib) + 96  [0x18d0dbd30]
+        ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 684  [0x18d0cc3c4]
+        ! : 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x4778  [0x1045c0778]
+        ! : 1 lob::bench::RealisticFlow::observe(lob::test::Op const&, std::vector<lob::Event> const&, lob::bench::FlowStats&)  (in lob_bench) + 52  [0x1045bf84c]  realistic_flow.h:117
+        ! : 1 lob::bench::RealisticFlow::observe(lob::test::Op const&, std::vector<lob::Event> const&, lob::bench::FlowStats&)  (in lob_bench) + 100  [0x1045bf87c]  realistic_flow.h:120
+        ! :   1 lob::bench::RealisticFlow::reduce(unsigned long long, long long)  (in lob_bench) + 0  [0x1045bff20]  realistic_flow.h:167
+        ! 2 lob::bench::RealisticFlow::generate(unsigned long, lob::bench::FlowStats&)  (in lob_bench) + 136  [0x1045bdd50]  realistic_flow.h:38
+        ! 1 lob::bench::RealisticFlow::generate(unsigned long, lob::bench::FlowStats&)  (in lob_bench) + 268  [0x1045bddd4]  realistic_flow.h:36
+        !   1 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 644  [0x1045c23d4]  order_book.cpp:177
+        !     1 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 224  [0x1045c15d8]  order_book.cpp:110
+        9 main  (in lob_bench) + 1360  [0x1045bd350]  bench.cpp:154
+        ! 2 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 92,100  [0x1045c17b8,0x1045c17c0]  order_book.cpp:116
+        ! 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x4f9c  [0x1045c0f9c]
+        ! 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x1045c0cb0]  order_book.cpp:81
+        ! : 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x51b4  [0x1045c11b4]
+        ! :   1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__erase_unique<unsigned long long>(unsigned long long const&)  (in lob_bench) + 284  [0x1045c347c]  __hash_table:1917
+        ! :     1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! :       1 _platform_memset  (in libsystem_platform.dylib) + 180  [0x18d2b9144]
+        ! 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x1045c13d8]  order_book.cpp:99
+        ! : 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 308  [0x1045c2d50]  __hash_table:1587
+        ! 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 468  [0x1045c1480]  order_book.cpp:99
+        ! : 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! :   1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 136  [0x18d0cb1e4]
+        ! 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 356  [0x1045c1410]  order_book.cpp:99
+        ! 1 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 288  [0x1045c187c]  order_book.cpp:129
+        ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 388  [0x1045c2da0]  __hash_table:1614
+        8 main  (in lob_bench) + 1380  [0x1045bd364]  bench.cpp:154
+        ! 4 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 912  [0x1045c2144]  order_book.cpp:148
+        ! : 2 _xzm_free  (in libsystem_malloc.dylib) + 780,952  [0x18d0cc424,0x18d0cc4d0]
+        ! : 1 _free  (in libsystem_malloc.dylib) + 36  [0x18d0dbcf4]
+        ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! :   1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18d0e387c]
+        ! 3 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 880  [0x1045c2124]  order_book.cpp:147
+        ! : 2 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 28,200  [0x1045c1514,0x1045c15c0]  order_book.cpp:110
+        ! : 1 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 292  [0x1045c161c]  order_book.cpp:110
+        ! :   1 _xzm_free  (in libsystem_malloc.dylib) + 996  [0x18d0cc4fc]
+        ! 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x4834  [0x1045c0834]
+        7 main  (in lob_bench) + 2828  [0x1045bd90c]  bench.cpp:165
+        ! 4 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 540  [0x1045be878]  bench.cpp:61
+        ! : 1 lob::OrderBook::alloc_node()  (in lob_bench) + 68  [0x1045c4088]  order_book.cpp:103
+        ! : 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x1045c3730]  order_book.cpp:84
+        ! : | 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x78e8  [0x1045c38e8]
+        ! : 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 612  [0x1045c36f4]  order_book.cpp:85
+        ! : 1 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 96  [0x1045c44b8]  order_book.cpp:149
+        ! 1 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 252  [0x1045be758]  bench.cpp:57
+        ! 1 (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 472  [0x1045be834]  bench.cpp:59
+        ! 1 lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1424  [0x1045c49e8]  order_book.cpp:169
+        5 main  (in lob_bench) + 1452  [0x1045bd3ac]  bench.cpp:155
+        ! 3 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 100,116,...  [0x1045c3d60,0x1045c3d70,...]  order_book.cpp:132
+        ! 1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x1045c370c]  order_book.cpp:85
+        ! : 1 ???  (in lob_bench)  load address 0x1045bc000 + 0x78e8  [0x1045c38e8]
+        ! 1 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 380  [0x1045c3e78]  order_book.cpp:132
+        !   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        !     1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 364  [0x18d0d10a8]
+        2 main  (in lob_bench) + 2228  [0x1045bd6b4]  bench.cpp:160
+        ! 2 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18d1c46f0]
+        !   2 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d14bd60]
+        !     2 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d13e16c]
+        !       2 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x18d26c084]
+        2 main  (in lob_bench) + 2236  [0x1045bd6bc]  bench.cpp:160
+        ! 2 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18d1c46f0]
+        !   2 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d14bd60]
+        !     1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 240  [0x18d13e0cc]
+        !     : 1 mach_timebase_info  (in libsystem_kernel.dylib) + 0  [0x18d26bfcc]
+        !     1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 240  [0x18d13e0cc]
+        1 lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 732  [0x1045c376c]  order_book.cpp:89
+        1 main  (in lob_bench) + 1320  [0x1045bd328]  bench.cpp:154
+        1 main  (in lob_bench) + 1472  [0x1045bd3c0]  bench.cpp:155
+        ! 1 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 560  [0x1045c4c78]  order_book.cpp:180
+        !   1 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 560  [0x1045c4c78]  order_book.cpp:180
+        !     1 lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 80  [0x1045c4298]  order_book.cpp:0
+        1 main  (in lob_bench) + 2380  [0x1045bd74c]  bench.cpp:160
+          1 std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, unsigned int*, true>(unsigned int*, unsigned int*, std::ranges::less, std::iterator_traits<unsigned int*>::difference_type, bool)  (in libc++.1.dylib) + 672  [0x18d1ca4d4]
+            1 std::__partition_with_equals_on_left[abi:nqe210106]<std::_ClassicAlgPolicy, unsigned int*, std::ranges::less&>(unsigned int*, unsigned int*, std::ranges::less&)  (in libc++.1.dylib) + 124  [0x18d1cfe4c]
+
+Total number in stack (recursive counted multiple, when >=5):
+        10       operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        9       ???  (in lob_bench)  load address 0x1045bc000 + 0x78e8  [0x1045c38e8]
+        9       _xzm_free  (in libsystem_malloc.dylib) + 0  [0x18d0cc118]
+        7       ???  (in lob_bench)  load address 0x1045bc000 + 0x79a4  [0x1045c39a4]
+        7       _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 0  [0x18d0d0f3c]
+        7       lob::OrderBook::erase_resting(unsigned int)  (in lob_bench) + 0  [0x1045c4248]  order_book.cpp:139
+        6       ???  (in lob_bench)  load address 0x1045bc000 + 0x7980  [0x1045c3980]
+        6       lob::OrderBook::alloc_node()  (in lob_bench) + 0  [0x1045c4044]  order_book.cpp:103
+        6       lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 560  [0x1045c4c78]  order_book.cpp:180
+        5       ???  (in lob_bench)  load address 0x1045bc000 + 0x79b8  [0x1045c39b8]
+        5       ???  (in lob_bench)  load address 0x1045bc000 + 0x7c34  [0x1045c3c34]
+        5       ???  (in lob_bench)  load address 0x1045bc000 + 0x7cd0  [0x1045c3cd0]
+        5       _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        5       lob::OrderBook::alloc_node()  (in lob_bench) + 0  [0x1045c4044]  order_book.cpp:96
+        5       lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 0  [0x1045c3490]  order_book.cpp:85
+        5       lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 0  [0x1045c3490]  order_book.cpp:89
+        5       lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x1045c370c]  order_book.cpp:85
+        5       lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x1045c3730]  order_book.cpp:84
+        5       lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 0  [0x1045c3cfc]  order_book.cpp:132
+
+Sort by top of stack, same collapsed (when >= 5):
+        lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench)        1704
+        (anonymous namespace)::one_rep<lob::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench)        783
+        lob::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench)        619
+        lob::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench)        598
+        lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench)        429
+        lob::OrderBook::erase_resting(unsigned int)  (in lob_bench)        261
+        lob::OrderBook::alloc_node()  (in lob_bench)        179
+        _dyld_start  (in dyld)        168
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x79d8  [0x1045c39d8]        165
+        lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench)        149
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x79b8  [0x1045c39b8]        128
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7b5c  [0x1045c3b5c]        116
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7980  [0x1045c3980]        101
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x79a4  [0x1045c39a4]        84
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x78e8  [0x1045c38e8]        74
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7ce8  [0x1045c3ce8]        65
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7cd0  [0x1045c3cd0]        52
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7c34  [0x1045c3c34]        47
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x78d4  [0x1045c38d4]        38
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x79e0  [0x1045c39e0]        28
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7a00  [0x1045c3a00]        23
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x78bc  [0x1045c38bc]        21
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7b54  [0x1045c3b54]        21
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7c7c  [0x1045c3c7c]        20
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7b74  [0x1045c3b74]        15
+        _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib)        15
+        _xzm_free  (in libsystem_malloc.dylib)        14
+        std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench)        14
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7a2c  [0x1045c3a2c]        13
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7b78  [0x1045c3b78]        13
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7c84  [0x1045c3c84]        13
+        lob::IdTable::grow()  (in lob_bench)        12
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x79d4  [0x1045c39d4]        11
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7ba0  [0x1045c3ba0]        11
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7bd4  [0x1045c3bd4]        9
+        std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench)        9
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7b94  [0x1045c3b94]        7
+        lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench)        7
+        lob::bench::RealisticFlow::next()  (in lob_bench)        7
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7bfc  [0x1045c3bfc]        6
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x78d0  [0x1045c38d0]        5
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x79b4  [0x1045c39b4]        5
+        ???  (in lob_bench)  load address 0x1045bc000 + 0x7c14  [0x1045c3c14]        5
+        lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench)        5
+
+Binary images description not available
+

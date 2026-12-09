@@ -1,0 +1,1080 @@
+Analysis of sampling lob_bench (pid 1699) every 1 millisecond
+Process:         lob_bench [1699]
+Path:            /Users/USER/Documents/*/lob_bench
+Load Address:    0x104a60000
+Identifier:      lob_bench
+Version:         ???
+Code Type:       ARM64
+Parent Process:  zsh [1428]
+Target Type:     live task
+
+Date/Time:       2026-12-09 05:09:15.349 -0700
+Launch Time:     2026-12-09 05:09:15.287 -0700
+OS Version:      macOS 26.6.2 (25G83)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         26.3M
+Physical footprint (peak):  28.0M
+Idle exit:                  untracked
+----
+
+Call graph:
+    151 Thread_10839711: Main Thread
+    + 143 _dyld_start  (in dyld) + 0  [0x104e349c0]
+    + 4 start  (in dyld) + 6904  [0x18cee448c]
+    + ! 4 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const  (in dyld) + 320  [0x18cee4b30]
+    + !   3 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 3996  [0x18cee5ae8]
+    + !   : 3 dyld4::RuntimeState::notifyDebuggerLoad(std::span<dyld4::Loader const*, 18446744073709551615ul> const&)  (in dyld) + 528  [0x18cef4c8c]
+    + !   :   3 dyld4::ExternallyViewableState::addImages(lsl::Allocator&, lsl::Allocator&, std::span<dyld4::ExternallyViewableState::ImageInfo, 18446744073709551615ul> const&)  (in dyld) + 1084  [0x18ceffc80]
+    + !   :     3 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x18ceff524]
+    + !   :       3 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x18cf45c90]
+    + !   :         3 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x18cf45904]
+    + !   :           3 mach_msg_overwrite  (in dyld) + 244  [0x18cf5f18c]
+    + !   :             3 mach_msg2_internal  (in dyld) + 76  [0x18cf5efe4]
+    + !   :               3 mach_msg2_trap  (in dyld) + 8  [0x18cec572c]
+    + !   1 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 1132  [0x18cee4fb8]
+    + !     1 dyld4::JustInTimeLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 304  [0x18cf04a04]
+    + !       1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !         1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !           1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !             1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !               1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                 1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                   1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                     1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                       1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                         1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                           1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                             1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                               1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                 1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                   1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                     1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                       1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                         1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                           1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                             1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                               1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                 1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                   1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                     1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                       1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                         1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                           1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                             1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                               1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                                 1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                                   1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                                     1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                                       1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                                         1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                                           1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                                             1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                                               1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+    + !                                                                                 1 dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 52  [0x18cf364a0]
+    + 3 start  (in dyld) + 6008  [0x104e5010c]
+    + ! 3 dyld4::ExternallyViewableState::createMinimalInfo(lsl::Allocator&, unsigned long long, char const*, unsigned long long, char const*, DyldSharedCache const*)  (in dyld) + 2116  [0x104e6ac54]
+    + !   3 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x104e6b524]
+    + !     3 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x104eb1c90]
+    + !       3 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x104eb1904]
+    + !         3 mach_msg_overwrite  (in dyld) + 244  [0x104ecb18c]
+    + !           3 mach_msg2_internal  (in dyld) + 76  [0x104ecafe4]
+    + !             3 mach_msg2_trap  (in dyld) + 8  [0x104e3172c]
+    + 1 start  (in dyld) + 4700  [0x104e4fbf0]
+    +   1 dyld4::ExternallyViewableState::createMinimalInfo(lsl::Allocator&, unsigned long long, char const*, unsigned long long, char const*, DyldSharedCache const*)  (in dyld) + 2116  [0x104e6ac54]
+    +     1 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x104e6b524]
+    +       1 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x104eb1c90]
+    +         1 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x104eb1904]
+    +           1 mach_msg_overwrite  (in dyld) + 244  [0x104ecb18c]
+    +             1 mach_msg2_internal  (in dyld) + 76  [0x104ecafe4]
+    +               1 mach_msg2_trap  (in dyld) + 8  [0x104e3172c]
+    6516 Thread_10839711   DispatchQueue_1: com.apple.main-thread  (serial)
+      6516 start  (in dyld) + 6992  [0x18cee44e4]
+        6416 main  (in lob_bench) + 2912  [0x104a61960]  bench.cpp:169
+        ! 2587 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 428  [0x104a620e0]  bench.cpp:61
+        ! : 403 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 356,104,...  [0x104a651dc,0x104a650e0,...]  order_book.cpp:99
+        ! : 323 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x104a64a7c]  order_book.cpp:81
+        ! : | 104 ???  (in lob_bench)  load address 0x104a60000 + 0x4f80  [0x104a64f80]
+        ! : | + 61 ???  (in lob_bench)  load address 0x104a60000 + 0x7248  [0x104a67248]
+        ! : | + ! 31 _xzm_free  (in libsystem_malloc.dylib) + 1240,352,...  [0x18d0cc5f0,0x18d0cc278,...]
+        ! : | + ! 21 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + ! : 21 _platform_memset  (in libsystem_platform.dylib) + 180,208,...  [0x18d2b9144,0x18d2b9160,...]
+        ! : | + ! 6 _free  (in libsystem_malloc.dylib) + 0,36,...  [0x18d0dbcd0,0x18d0dbcf4,...]
+        ! : | + ! 2 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | + ! 1 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | + 17 ???  (in lob_bench)  load address 0x104a60000 + 0x4628  [0x104a64628]
+        ! : | + 5 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18d0cc730]
+        ! : | + 4 ???  (in lob_bench)  load address 0x104a60000 + 0x4678  [0x104a64678]
+        ! : | + 3 ???  (in lob_bench)  load address 0x104a60000 + 0x4578  [0x104a64578]
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x45d0  [0x104a645d0]
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x463c  [0x104a6463c]
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x71c0  [0x104a671c0]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45ac  [0x104a645ac]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45c0  [0x104a645c0]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45f8  [0x104a645f8]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x460c  [0x104a6460c]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4630  [0x104a64630]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x7184  [0x104a67184]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x71a0  [0x104a671a0]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x724c  [0x104a6724c]
+        ! : | 62 ???  (in lob_bench)  load address 0x104a60000 + 0x4f9c  [0x104a64f9c]
+        ! : | + 37 _xzm_free  (in libsystem_malloc.dylib) + 996,196,...  [0x18d0cc4fc,0x18d0cc1dc,...]
+        ! : | + 11 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + ! 9 _platform_memset  (in libsystem_platform.dylib) + 180,208  [0x18d2b9144,0x18d2b9160]
+        ! : | + ! 1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18d0e387c]
+        ! : | + ! 1 __bzero  (in libsystem_platform.dylib) + 0  [0x18d2b9030]
+        ! : | + 8 _free  (in libsystem_malloc.dylib) + 44,56,...  [0x18d0dbcfc,0x18d0dbd08,...]
+        ! : | + 3 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | + 3 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | 25 ???  (in lob_bench)  load address 0x104a60000 + 0x4e04  [0x104a64e04]
+        ! : | 22 ???  (in lob_bench)  load address 0x104a60000 + 0x4e0c  [0x104a64e0c]
+        ! : | 19 ???  (in lob_bench)  load address 0x104a60000 + 0x4f74  [0x104a64f74]
+        ! : | 15 ???  (in lob_bench)  load address 0x104a60000 + 0x4dcc  [0x104a64dcc]
+        ! : | 13 ???  (in lob_bench)  load address 0x104a60000 + 0x4d80  [0x104a64d80]
+        ! : | 13 ???  (in lob_bench)  load address 0x104a60000 + 0x504c  [0x104a6504c]
+        ! : | 11 ???  (in lob_bench)  load address 0x104a60000 + 0x4db8  [0x104a64db8]
+        ! : | 7 ???  (in lob_bench)  load address 0x104a60000 + 0x712c  [0x104a6712c]
+        ! : | 6 ???  (in lob_bench)  load address 0x104a60000 + 0x4df0  [0x104a64df0]
+        ! : | 5 ???  (in lob_bench)  load address 0x104a60000 + 0x4e14  [0x104a64e14]
+        ! : | 5 ???  (in lob_bench)  load address 0x104a60000 + 0x4f6c  [0x104a64f6c]
+        ! : | 5 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18d0cc730]
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4ff8  [0x104a64ff8]
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 308  [0x104a66e30]  __tree:0
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 268  [0x104a66e08]  __tree:392
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x5040  [0x104a65040]
+        ! : | + 2 _xzm_free  (in libsystem_malloc.dylib) + 164,708  [0x18d0cc1bc,0x18d0cc3dc]
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4e34  [0x104a64e34]
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x7254  [0x104a67254]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4dd0  [0x104a64dd0]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4e48  [0x104a64e48]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x713c  [0x104a6713c]
+        ! : 319 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x104a64a58]  order_book.cpp:82
+        ! : | 109 ???  (in lob_bench)  load address 0x104a60000 + 0x4f80  [0x104a64f80]
+        ! : | + 63 ???  (in lob_bench)  load address 0x104a60000 + 0x7248  [0x104a67248]
+        ! : | + ! 33 _xzm_free  (in libsystem_malloc.dylib) + 996,1332,...  [0x18d0cc4fc,0x18d0cc64c,...]
+        ! : | + ! 15 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + ! : 12 _platform_memset  (in libsystem_platform.dylib) + 180,208  [0x18d2b9144,0x18d2b9160]
+        ! : | + ! : 3 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8,12  [0x18d0e3878,0x18d0e387c]
+        ! : | + ! 13 _free  (in libsystem_malloc.dylib) + 36,96,...  [0x18d0dbcf4,0x18d0dbd30,...]
+        ! : | + ! 2 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | + 11 ???  (in lob_bench)  load address 0x104a60000 + 0x4628  [0x104a64628]
+        ! : | + 6 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18d0cc730]
+        ! : | + 5 ???  (in lob_bench)  load address 0x104a60000 + 0x71c0  [0x104a671c0]
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4578  [0x104a64578]
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x45b8  [0x104a645b8]
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x45d0  [0x104a645d0]
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4624  [0x104a64624]
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x463c  [0x104a6463c]
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4678  [0x104a64678]
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x71a0  [0x104a671a0]
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x724c  [0x104a6724c]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4588  [0x104a64588]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45ac  [0x104a645ac]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45f8  [0x104a645f8]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x460c  [0x104a6460c]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4664  [0x104a64664]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x467c  [0x104a6467c]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x7184  [0x104a67184]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x7194  [0x104a67194]
+        ! : | 63 ???  (in lob_bench)  load address 0x104a60000 + 0x4f9c  [0x104a64f9c]
+        ! : | + 35 _xzm_free  (in libsystem_malloc.dylib) + 996,1240,...  [0x18d0cc4fc,0x18d0cc5f0,...]
+        ! : | + 11 _free  (in libsystem_malloc.dylib) + 0,36,...  [0x18d0dbcd0,0x18d0dbcf4,...]
+        ! : | + 11 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + ! 9 _platform_memset  (in libsystem_platform.dylib) + 180,208  [0x18d2b9144,0x18d2b9160]
+        ! : | + ! 2 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x18d0e3878]
+        ! : | + 3 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | + 3 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | 31 ???  (in lob_bench)  load address 0x104a60000 + 0x4e04  [0x104a64e04]
+        ! : | 21 ???  (in lob_bench)  load address 0x104a60000 + 0x4f74  [0x104a64f74]
+        ! : | 19 ???  (in lob_bench)  load address 0x104a60000 + 0x4e0c  [0x104a64e0c]
+        ! : | 15 ???  (in lob_bench)  load address 0x104a60000 + 0x4dcc  [0x104a64dcc]
+        ! : | 14 ???  (in lob_bench)  load address 0x104a60000 + 0x4d80  [0x104a64d80]
+        ! : | 7 ???  (in lob_bench)  load address 0x104a60000 + 0x4df0  [0x104a64df0]
+        ! : | 7 ???  (in lob_bench)  load address 0x104a60000 + 0x4e14  [0x104a64e14]
+        ! : | 7 ???  (in lob_bench)  load address 0x104a60000 + 0x504c  [0x104a6504c]
+        ! : | 6 ???  (in lob_bench)  load address 0x104a60000 + 0x4db8  [0x104a64db8]
+        ! : | 4 ???  (in lob_bench)  load address 0x104a60000 + 0x4e60  [0x104a64e60]
+        ! : | 4 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18d0cc730]
+        ! : | 3 ???  (in lob_bench)  load address 0x104a60000 + 0x4f6c  [0x104a64f6c]
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4dd0  [0x104a64dd0]
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x712c  [0x104a6712c]
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x713c  [0x104a6713c]
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x7254  [0x104a67254]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4e34  [0x104a64e34]
+        ! : 288 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 552  [0x104a652a0]  order_book.cpp:99
+        ! : | 218 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! : | + 198 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | + ! 94 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88,260,...  [0x18d0d0f94,0x18d0d1040,...]
+        ! : | + ! 44 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 192,8,...  [0x18d0cba10,0x18d0cb958,...]
+        ! : | + ! 38 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212,112,...  [0x18d0cb230,0x18d0cb1cc,...]
+        ! : | + ! 9 malloc_type_malloc  (in libsystem_malloc.dylib) + 28,44,...  [0x18d0bf04c,0x18d0bf05c,...]
+        ! : | + ! 8 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18d0d27e4]
+        ! : | + ! : 5 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18d0d30cc]
+        ! : | + ! : | 5 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 84,200,...  [0x18d0d2bd4,0x18d0d2c48,...]
+        ! : | + ! : 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18d0d3024]
+        ! : | + ! : | 2 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 12,44  [0x18d0d38f4,0x18d0d3914]
+        ! : | + ! : 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 224  [0x18d0d39c8]
+        ! : | + ! 4 DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib) + 8  [0x18d266c18]
+        ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1936  [0x18d0d370c]
+        ! : | + 13 operator new(unsigned long)  (in libc++abi.dylib) + 36  [0x18d2667d8]
+        ! : | + 7 DYLD-STUB$$operator new(unsigned long)  (in lob_bench) + 4,0  [0x104a697f0,0x104a697ec]
+        ! : | 15 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 32  [0x104a66a08]  __hash_table:1569
+        ! : | 10 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 704,692,...  [0x104a66ca8,0x104a66c9c,...]  __hash_table:1602
+        ! : | 9 operator new(unsigned long)  (in libc++abi.dylib) + 76  [0x18d266800]
+        ! : | 8 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 108,136  [0x104a66a54,0x104a66a70]  __hash_table:0
+        ! : | 7 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 308  [0x104a66b1c]  __hash_table:1587
+        ! : | 6 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 172,144  [0x104a66a94,0x104a66a78]  __hash_table:1578
+        ! : | 5 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 52  [0x104a66a1c]  __hash_table:1574
+        ! : | 4 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 684  [0x104a66c94]  __hash_table:1601
+        ! : | 3 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 28  [0x104a66a04]  __hash_table:1568
+        ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 128  [0x104a66a68]  __hash_table:1577
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 76  [0x104a66a34]  __hash_table:1575
+        ! : 273 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x104a651a4]  order_book.cpp:99
+        ! : | 221 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! : | + 204 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | + ! 111 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88,260,...  [0x18d0d0f94,0x18d0d1040,...]
+        ! : | + ! 33 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,212,...  [0x18d0cb1cc,0x18d0cb230,...]
+        ! : | + ! 30 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,324,...  [0x18d0cb958,0x18d0cba94,...]
+        ! : | + ! 15 malloc_type_malloc  (in libsystem_malloc.dylib) + 44,84,...  [0x18d0bf05c,0x18d0bf084,...]
+        ! : | + ! 6 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18d0d27e4]
+        ! : | + ! : 5 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18d0d30cc]
+        ! : | + ! : | 5 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 88,116,...  [0x18d0d2bd8,0x18d0d2bf4,...]
+        ! : | + ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18d0d3024]
+        ! : | + ! :   1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 44  [0x18d0d3914]
+        ! : | + ! 6 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 352,252,...  [0x18d0d2800,0x18d0d279c,...]
+        ! : | + ! 2 DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib) + 8  [0x18d266c18]
+        ! : | + ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 248  [0x18d0d2798]
+        ! : | + !   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 104  [0x18d0d2be8]
+        ! : | + 9 operator new(unsigned long)  (in libc++abi.dylib) + 36,48,...  [0x18d2667d8,0x18d2667e4,...]
+        ! : | + 6 DYLD-STUB$$operator new(unsigned long)  (in lob_bench) + 4,0  [0x104a697f0,0x104a697ec]
+        ! : | + 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 808  [0x18d0d29c8]
+        ! : | 7 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 60,52  [0x104a66a24,0x104a66a1c]  __hash_table:1574
+        ! : | 6 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 32  [0x104a66a08]  __hash_table:1569
+        ! : | 6 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 172,144  [0x104a66a94,0x104a66a78]  __hash_table:1578
+        ! : | 5 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 108  [0x104a66a54]  __hash_table:0
+        ! : | 5 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 308  [0x104a66b1c]  __hash_table:1587
+        ! : | 5 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 704,708  [0x104a66ca8,0x104a66cac]  __hash_table:1602
+        ! : | 4 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 28  [0x104a66a04]  __hash_table:1568
+        ! : | 3 operator new(unsigned long)  (in libc++abi.dylib) + 76  [0x18d266800]
+        ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 4  [0x104a669ec]  __hash_table:1567
+        ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 336  [0x104a66b38]  __hash_table:1594
+        ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 684  [0x104a66c94]  __hash_table:1601
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 76  [0x104a66a34]  __hash_table:1575
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 128  [0x104a66a68]  __hash_table:1577
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 264  [0x104a66af0]  __hash_table:1586
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 664  [0x104a66c80]  __hash_table:1597
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 344  [0x104a66b40]  __hash_table:1604
+        ! : 217 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 216  [0x104a65150]  order_book.cpp:99
+        ! : | 195 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | + 85 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88,516,...  [0x18d0d0f94,0x18d0d1140,...]
+        ! : | + 45 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,336,...  [0x18d0cb958,0x18d0cbaa0,...]
+        ! : | + 44 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,212,...  [0x18d0cb1cc,0x18d0cb230,...]
+        ! : | + 19 malloc_type_malloc  (in libsystem_malloc.dylib) + 44,16,...  [0x18d0bf05c,0x18d0bf040,...]
+        ! : | + 1 DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib) + 8  [0x18d266c18]
+        ! : | + 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18d0d27e4]
+        ! : | +   1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18d0d30cc]
+        ! : | +     1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 112  [0x18d0d2bf0]
+        ! : | 13 DYLD-STUB$$operator new(unsigned long)  (in lob_bench) + 4,0  [0x104a697f0,0x104a697ec]
+        ! : | 9 operator new(unsigned long)  (in libc++abi.dylib) + 36,52  [0x18d2667d8,0x18d2667e8]
+        ! : 217 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 468  [0x104a6524c]  order_book.cpp:99
+        ! : | 198 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | + 102 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88,420,...  [0x18d0d0f94,0x18d0d10e0,...]
+        ! : | + 39 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,192,...  [0x18d0cb958,0x18d0cba10,...]
+        ! : | + 38 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212,112,...  [0x18d0cb230,0x18d0cb1cc,...]
+        ! : | + 17 malloc_type_malloc  (in libsystem_malloc.dylib) + 16,72,...  [0x18d0bf040,0x18d0bf078,...]
+        ! : | + 2 DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib) + 8  [0x18d266c18]
+        ! : | 10 DYLD-STUB$$operator new(unsigned long)  (in lob_bench) + 4,0  [0x104a697f0,0x104a697ec]
+        ! : | 9 operator new(unsigned long)  (in libc++abi.dylib) + 36  [0x18d2667d8]
+        ! : 181 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 120,36,...  [0x104a655a0,0x104a6554c,...]  order_book.cpp:116
+        ! : 64 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 648,608  [0x104a64a64,0x104a64a3c]  order_book.cpp:81
+        ! : 55 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 612  [0x104a64a40]  order_book.cpp:82
+        ! : 27 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 288,292,...  [0x104a65648,0x104a6564c,...]  order_book.cpp:129
+        ! : 21 ???  (in lob_bench)  load address 0x104a60000 + 0x5064  [0x104a65064]
+        ! : 19 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 44  [0x104a64808]  order_book.cpp:69
+        ! : 19 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 44  [0x104a650a4]  order_book.cpp:92
+        ! : 18 operator new(unsigned long)  (in libc++abi.dylib) + 76  [0x18d266800]
+        ! : 18 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 388,380,...  [0x104a66b6c,0x104a66b64,...]  __hash_table:1614
+        ! : 17 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 260  [0x104a6562c]  order_book.cpp:124
+        ! : 15 ???  (in lob_bench)  load address 0x104a60000 + 0x4d68  [0x104a64d68]
+        ! : 13 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1064,1320,...  [0x104a65950,0x104a65a50,...]  order_book.cpp:135
+        ! : 12 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 16,8,...  [0x104a647ec,0x104a647e4,...]  order_book.cpp:67
+        ! : 8 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 24  [0x104a65540]  order_book.cpp:115
+        ! : 8 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 244  [0x104a6561c]  order_book.cpp:120
+        ! : 6 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 56  [0x104a64814]  order_book.cpp:70
+        ! : 5 ???  (in lob_bench)  load address 0x104a60000 + 0x4d50  [0x104a64d50]
+        ! : 5 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 72  [0x104a64824]  order_book.cpp:71
+        ! : 5 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 448  [0x104a65238]  order_book.cpp:99
+        ! : | 2 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 36  [0x104a66838]  __tree:279
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 48  [0x104a66844]  __tree:281
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 160  [0x104a668b4]  __tree:290
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 344  [0x104a6696c]  __tree:298
+        ! : 4 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 680  [0x104a64a84]  order_book.cpp:85
+        ! : 4 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 196  [0x104a6513c]  order_book.cpp:99
+        ! : | 2 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 464  [0x104a669e4]  __tree:323
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 48  [0x104a66844]  __tree:281
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 100  [0x104a66878]  __tree:282
+        ! : 4 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 276  [0x104a6563c]  order_book.cpp:0
+        ! : 3 ???  (in lob_bench)  load address 0x104a60000 + 0x506c  [0x104a6506c]
+        ! : 3 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 388  [0x104a651fc]  order_book.cpp:99
+        ! : | 3 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 12,272  [0x18d0d0f48,0x18d0d104c]
+        ! : |   1 malloc_type_malloc  (in libsystem_malloc.dylib) + 72  [0x18d0bf078]
+        ! : 3 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 940  [0x104a658d4]  order_book.cpp:131
+        ! : 2 ???  (in lob_bench)  load address 0x104a60000 + 0x5068  [0x104a65068]
+        ! : 2 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x104a64a58]  order_book.cpp:0
+        ! : 2 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 136  [0x104a65100]  order_book.cpp:99
+        ! : | 1 DYLD-STUB$$operator new(unsigned long)  (in lob_bench) + 4  [0x104a697f0]
+        ! : | 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 24  [0x18d0d0f54]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4d64  [0x104a64d64]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x505c  [0x104a6505c]
+        ! : 1 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1328  [0x104a65a58]  order_book.cpp:136
+        ! : 1 std::vector<lob::Event>::push_back[abi:nqe210106](lob::Event&&)  (in lob_bench) + 84  [0x104a64c5c]  vector.h:457
+        ! 1577 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 340  [0x104a62088]  bench.cpp:61
+        ! : 992 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 880  [0x104a65ef0]  order_book.cpp:147
+        ! : | 708 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 176,28,...  [0x104a65374,0x104a652e0,...]  order_book.cpp:110
+        ! : | 133 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 144  [0x104a65354]  order_book.cpp:110
+        ! : | + 71 _xzm_free  (in libsystem_malloc.dylib) + 996,952,...  [0x18d0cc4fc,0x18d0cc4d0,...]
+        ! : | + 28 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + ! 25 _platform_memset  (in libsystem_platform.dylib) + 180,208  [0x18d2b9144,0x18d2b9160]
+        ! : | + ! 3 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8,12  [0x18d0e3878,0x18d0e387c]
+        ! : | + 19 _free  (in libsystem_malloc.dylib) + 44,76,...  [0x18d0dbcfc,0x18d0dbd1c,...]
+        ! : | + 10 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | + 5 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | 128 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 292  [0x104a653e8]  order_book.cpp:110
+        ! : | + 64 _xzm_free  (in libsystem_malloc.dylib) + 996,28,...  [0x18d0cc4fc,0x18d0cc134,...]
+        ! : | + 27 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + ! 26 _platform_memset  (in libsystem_platform.dylib) + 180,208  [0x18d2b9144,0x18d2b9160]
+        ! : | + ! 1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x18d0e3878]
+        ! : | + 24 _free  (in libsystem_malloc.dylib) + 76,0,...  [0x18d0dbd1c,0x18d0dbcd0,...]
+        ! : | + 7 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | + 6 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | 14 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18d0cc730]
+        ! : | 7 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 0,4  [0x104a652c4,0x104a652c8]  order_book.cpp:102
+        ! : | 1 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | 1 _free  (in libsystem_malloc.dylib) + 0  [0x18d0dbcd0]
+        ! : 317 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 912  [0x104a65f10]  order_book.cpp:148
+        ! : | 154 _xzm_free  (in libsystem_malloc.dylib) + 996,684,...  [0x18d0cc4fc,0x18d0cc3c4,...]
+        ! : | 92 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + 82 _platform_memset  (in libsystem_platform.dylib) + 180,208,...  [0x18d2b9144,0x18d2b9160,...]
+        ! : | + 9 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8,12  [0x18d0e3878,0x18d0e387c]
+        ! : | + 1 __bzero  (in libsystem_platform.dylib) + 0  [0x18d2b9030]
+        ! : | 51 _free  (in libsystem_malloc.dylib) + 76,96,...  [0x18d0dbd1c,0x18d0dbd30,...]
+        ! : | 7 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | 6 DYLD-STUB$$free  (in libc++abi.dylib) + 8,12  [0x18d266bd8,0x18d266bdc]
+        ! : | 5 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 128  [0x18d0d49f8]
+        ! : | + 5 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 44,96  [0x18d0d3870,0x18d0d38a4]
+        ! : | 2 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 144  [0x18d0d4a08]
+        ! : 100 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 172,40,...  [0x104a65c2c,0x104a65ba8,...]  order_book.cpp:140
+        ! : 34 ???  (in lob_bench)  load address 0x104a60000 + 0x4628  [0x104a64628]
+        ! : 18 ???  (in lob_bench)  load address 0x104a60000 + 0x4578  [0x104a64578]
+        ! : 14 _xzm_free  (in libsystem_malloc.dylib) + 1560,1384  [0x18d0cc730,0x18d0cc680]
+        ! : 14 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 0,24  [0x104a65b80,0x104a65b98]  order_book.cpp:139
+        ! : 11 ???  (in lob_bench)  load address 0x104a60000 + 0x463c  [0x104a6463c]
+        ! : 10 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 604,592,...  [0x104a65ddc,0x104a65dd0,...]  order_book.cpp:146
+        ! : 8 ???  (in lob_bench)  load address 0x104a60000 + 0x45ac  [0x104a645ac]
+        ! : 8 ???  (in lob_bench)  load address 0x104a60000 + 0x4678  [0x104a64678]
+        ! : 6 ???  (in lob_bench)  load address 0x104a60000 + 0x45d0  [0x104a645d0]
+        ! : 6 ???  (in lob_bench)  load address 0x104a60000 + 0x45d8  [0x104a645d8]
+        ! : 5 ???  (in lob_bench)  load address 0x104a60000 + 0x45f8  [0x104a645f8]
+        ! : 4 ???  (in lob_bench)  load address 0x104a60000 + 0x45b8  [0x104a645b8]
+        ! : 4 ???  (in lob_bench)  load address 0x104a60000 + 0x4630  [0x104a64630]
+        ! : 4 ???  (in lob_bench)  load address 0x104a60000 + 0x4680  [0x104a64680]
+        ! : 3 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 308  [0x104a653f8]  order_book.cpp:111
+        ! : 2 ???  (in lob_bench)  load address 0x104a60000 + 0x45e0  [0x104a645e0]
+        ! : 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4600  [0x104a64600]
+        ! : 2 ???  (in lob_bench)  load address 0x104a60000 + 0x460c  [0x104a6460c]
+        ! : 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4614  [0x104a64614]
+        ! : 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4644  [0x104a64644]
+        ! : 2 ???  (in lob_bench)  load address 0x104a60000 + 0x465c  [0x104a6465c]
+        ! : 2 ???  (in lob_bench)  load address 0x104a60000 + 0x467c  [0x104a6467c]
+        ! : 2 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 260  [0x18d0d4a7c]
+        ! : 2 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 896,900  [0x104a65f00,0x104a65f04]  order_book.cpp:148
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45a8  [0x104a645a8]
+        ! 899 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 228  [0x104a62018]  bench.cpp:57
+        ! : 155 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 356,76,...  [0x104a651dc,0x104a650c4,...]  order_book.cpp:99
+        ! : 102 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 552  [0x104a652a0]  order_book.cpp:99
+        ! : | 75 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! : | + 68 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | + ! 40 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 312,420,...  [0x18d0d1074,0x18d0d10e0,...]
+        ! : | + ! 10 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 80,112,...  [0x18d0cb1ac,0x18d0cb1cc,...]
+        ! : | + ! 8 malloc_type_malloc  (in libsystem_malloc.dylib) + 84,28,...  [0x18d0bf084,0x18d0bf04c,...]
+        ! : | + ! 7 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 324,180,...  [0x18d0cba94,0x18d0cba04,...]
+        ! : | + ! 3 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18d0d27e4]
+        ! : | + !   1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18d0d3024]
+        ! : | + !   | 1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 160  [0x18d0d3988]
+        ! : | + !   1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18d0d30cc]
+        ! : | + !   | 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 88  [0x18d0d2bd8]
+        ! : | + !   1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 204  [0x18d0d3048]
+        ! : | + 4 DYLD-STUB$$operator new(unsigned long)  (in lob_bench) + 4  [0x104a697f0]
+        ! : | + 3 operator new(unsigned long)  (in libc++abi.dylib) + 36,48  [0x18d2667d8,0x18d2667e4]
+        ! : | 6 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 108,136  [0x104a66a54,0x104a66a70]  __hash_table:0
+        ! : | 4 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 32  [0x104a66a08]  __hash_table:1569
+        ! : | 3 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 40,44  [0x104a66a10,0x104a66a14]  __hash_table:1574
+        ! : | 3 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 704  [0x104a66ca8]  __hash_table:1602
+        ! : | 2 operator new(unsigned long)  (in libc++abi.dylib) + 76  [0x18d266800]
+        ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 308  [0x104a66b1c]  __hash_table:1587
+        ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 504  [0x104a66be0]  __hash_table:1588
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4484  [0x104a64484]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x44dc  [0x104a644dc]
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 28  [0x104a66a04]  __hash_table:1568
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 84  [0x104a66a3c]  __hash_table:1576
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 128  [0x104a66a68]  __hash_table:1577
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 684  [0x104a66c94]  __hash_table:1601
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 344  [0x104a66b40]  __hash_table:1604
+        ! : 96 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x104a64a7c]  order_book.cpp:81
+        ! : | 37 ???  (in lob_bench)  load address 0x104a60000 + 0x4f80  [0x104a64f80]
+        ! : | + 20 ???  (in lob_bench)  load address 0x104a60000 + 0x7248  [0x104a67248]
+        ! : | + ! 13 _xzm_free  (in libsystem_malloc.dylib) + 120,196,...  [0x18d0cc190,0x18d0cc1dc,...]
+        ! : | + ! 6 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + ! : 6 _platform_memset  (in libsystem_platform.dylib) + 180,208  [0x18d2b9144,0x18d2b9160]
+        ! : | + ! 1 _free  (in libsystem_malloc.dylib) + 0  [0x18d0dbcd0]
+        ! : | + 6 ???  (in lob_bench)  load address 0x104a60000 + 0x4628  [0x104a64628]
+        ! : | + 3 ???  (in lob_bench)  load address 0x104a60000 + 0x71c0  [0x104a671c0]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4578  [0x104a64578]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45ac  [0x104a645ac]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45d0  [0x104a645d0]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4630  [0x104a64630]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x465c  [0x104a6465c]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x7184  [0x104a67184]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x7194  [0x104a67194]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x71a0  [0x104a671a0]
+        ! : | 13 ???  (in lob_bench)  load address 0x104a60000 + 0x4f9c  [0x104a64f9c]
+        ! : | + 7 _xzm_free  (in libsystem_malloc.dylib) + 996,164,...  [0x18d0cc4fc,0x18d0cc1bc,...]
+        ! : | + 5 _free  (in libsystem_malloc.dylib) + 0,36,...  [0x18d0dbcd0,0x18d0dbcf4,...]
+        ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | +   1 _platform_memset  (in libsystem_platform.dylib) + 188  [0x18d2b914c]
+        ! : | 8 ???  (in lob_bench)  load address 0x104a60000 + 0x4e04  [0x104a64e04]
+        ! : | 7 ???  (in lob_bench)  load address 0x104a60000 + 0x4e0c  [0x104a64e0c]
+        ! : | 4 ???  (in lob_bench)  load address 0x104a60000 + 0x4d80  [0x104a64d80]
+        ! : | 4 ???  (in lob_bench)  load address 0x104a60000 + 0x4db8  [0x104a64db8]
+        ! : | 4 ???  (in lob_bench)  load address 0x104a60000 + 0x4f74  [0x104a64f74]
+        ! : | 3 ???  (in lob_bench)  load address 0x104a60000 + 0x504c  [0x104a6504c]
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4ff8  [0x104a64ff8]
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 268  [0x104a66e08]  __tree:392
+        ! : | + 1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 764  [0x104a66ff8]  __tree:429
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4dcc  [0x104a64dcc]
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4f6c  [0x104a64f6c]
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x713c  [0x104a6713c]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x5040  [0x104a65040]
+        ! : | + 1 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4dd0  [0x104a64dd0]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4df0  [0x104a64df0]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4e14  [0x104a64e14]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4e34  [0x104a64e34]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4e60  [0x104a64e60]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x712c  [0x104a6712c]
+        ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18d0cc730]
+        ! : 96 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 216  [0x104a65150]  order_book.cpp:99
+        ! : | 85 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | + 54 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88,260,...  [0x18d0d0f94,0x18d0d1040,...]
+        ! : | + 13 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,180,...  [0x18d0cb958,0x18d0cba04,...]
+        ! : | + 12 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,144,...  [0x18d0cb1cc,0x18d0cb1ec,...]
+        ! : | + 5 malloc_type_malloc  (in libsystem_malloc.dylib) + 28,16,...  [0x18d0bf04c,0x18d0bf040,...]
+        ! : | + 1 DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib) + 8  [0x18d266c18]
+        ! : | 7 DYLD-STUB$$operator new(unsigned long)  (in lob_bench) + 4,0  [0x104a697f0,0x104a697ec]
+        ! : | 4 operator new(unsigned long)  (in libc++abi.dylib) + 36  [0x18d2667d8]
+        ! : 90 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x104a64a58]  order_book.cpp:82
+        ! : | 29 ???  (in lob_bench)  load address 0x104a60000 + 0x4f80  [0x104a64f80]
+        ! : | + 13 ???  (in lob_bench)  load address 0x104a60000 + 0x7248  [0x104a67248]
+        ! : | + ! 7 _xzm_free  (in libsystem_malloc.dylib) + 1240,164,...  [0x18d0cc5f0,0x18d0cc1bc,...]
+        ! : | + ! 3 _free  (in libsystem_malloc.dylib) + 0,44,...  [0x18d0dbcd0,0x18d0dbcfc,...]
+        ! : | + ! 3 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + !   2 _platform_memset  (in libsystem_platform.dylib) + 208  [0x18d2b9160]
+        ! : | + !   1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x18d0e3878]
+        ! : | + 8 ???  (in lob_bench)  load address 0x104a60000 + 0x4628  [0x104a64628]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4590  [0x104a64590]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45d0  [0x104a645d0]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x461c  [0x104a6461c]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4624  [0x104a64624]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4680  [0x104a64680]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x7184  [0x104a67184]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x71c0  [0x104a671c0]
+        ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18d0cc730]
+        ! : | 17 ???  (in lob_bench)  load address 0x104a60000 + 0x4f9c  [0x104a64f9c]
+        ! : | + 7 _xzm_free  (in libsystem_malloc.dylib) + 996,40,...  [0x18d0cc4fc,0x18d0cc140,...]
+        ! : | + 6 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + ! 6 _platform_memset  (in libsystem_platform.dylib) + 180,208  [0x18d2b9144,0x18d2b9160]
+        ! : | + 2 _free  (in libsystem_malloc.dylib) + 44,76  [0x18d0dbcfc,0x18d0dbd1c]
+        ! : | + 1 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | + 1 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | 8 ???  (in lob_bench)  load address 0x104a60000 + 0x4e04  [0x104a64e04]
+        ! : | 7 ???  (in lob_bench)  load address 0x104a60000 + 0x4d80  [0x104a64d80]
+        ! : | 7 ???  (in lob_bench)  load address 0x104a60000 + 0x4e0c  [0x104a64e0c]
+        ! : | 6 ???  (in lob_bench)  load address 0x104a60000 + 0x4dcc  [0x104a64dcc]
+        ! : | 5 ???  (in lob_bench)  load address 0x104a60000 + 0x4db8  [0x104a64db8]
+        ! : | 4 ???  (in lob_bench)  load address 0x104a60000 + 0x4f74  [0x104a64f74]
+        ! : | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x713c  [0x104a6713c]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x5040  [0x104a65040]
+        ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | +   1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 12  [0x18d0e387c]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4dd0  [0x104a64dd0]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4df4  [0x104a64df4]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4e14  [0x104a64e14]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x504c  [0x104a6504c]
+        ! : 88 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x104a651a4]  order_book.cpp:99
+        ! : | 66 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! : | + 64 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | + ! 21 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 420,12,...  [0x18d0d10e0,0x18d0d0f48,...]
+        ! : | + ! 19 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,180,...  [0x18d0cb958,0x18d0cba04,...]
+        ! : | + ! 15 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212,112,...  [0x18d0cb230,0x18d0cb1cc,...]
+        ! : | + ! 3 malloc_type_malloc  (in libsystem_malloc.dylib) + 28,44,...  [0x18d0bf04c,0x18d0bf05c,...]
+        ! : | + ! 2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 84,92  [0x18d0d26f4,0x18d0d26fc]
+        ! : | + ! 1 DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib) + 8  [0x18d266c18]
+        ! : | + ! 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1928  [0x18d0d3704]
+        ! : | + ! 1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18d0d27e4]
+        ! : | + ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18d0d3024]
+        ! : | + ! :   1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 160  [0x18d0d3988]
+        ! : | + ! 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 680  [0x18d0d2e28]
+        ! : | + 1 DYLD-STUB$$operator new(unsigned long)  (in lob_bench) + 8  [0x104a697f4]
+        ! : | + 1 operator new(unsigned long)  (in libc++abi.dylib) + 36  [0x18d2667d8]
+        ! : | 8 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 108,136  [0x104a66a54,0x104a66a70]  __hash_table:0
+        ! : | 3 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 32  [0x104a66a08]  __hash_table:1569
+        ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 28  [0x104a66a04]  __hash_table:1568
+        ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 52  [0x104a66a1c]  __hash_table:1574
+        ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 308  [0x104a66b1c]  __hash_table:1587
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 4  [0x104a669ec]  __hash_table:1567
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 144  [0x104a66a78]  __hash_table:1578
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 476  [0x104a66bc4]  __hash_table:1588
+        ! : | + 1 std::__next_prime(unsigned long)  (in libc++.1.dylib) + 72  [0x18d1c28cc]
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 704  [0x104a66ca8]  __hash_table:1602
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 376  [0x104a66b60]  __hash_table:1614
+        ! : 74 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 468  [0x104a6524c]  order_book.cpp:99
+        ! : | 68 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | + 36 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88,364,...  [0x18d0d0f94,0x18d0d10a8,...]
+        ! : | + 15 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,212,...  [0x18d0cb1cc,0x18d0cb230,...]
+        ! : | + 10 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8,192,...  [0x18d0cb958,0x18d0cba10,...]
+        ! : | + 6 malloc_type_malloc  (in libsystem_malloc.dylib) + 16,44,...  [0x18d0bf040,0x18d0bf05c,...]
+        ! : | + 1 DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib) + 8  [0x18d266c18]
+        ! : | 5 operator new(unsigned long)  (in libc++abi.dylib) + 36  [0x18d2667d8]
+        ! : | 1 DYLD-STUB$$operator new(unsigned long)  (in lob_bench) + 4  [0x104a697f0]
+        ! : 70 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 120,92,...  [0x104a655a0,0x104a65584,...]  order_book.cpp:116
+        ! : 21 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 612  [0x104a64a40]  order_book.cpp:82
+        ! : 20 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 648,608  [0x104a64a64,0x104a64a3c]  order_book.cpp:81
+        ! : 10 ???  (in lob_bench)  load address 0x104a60000 + 0x5064  [0x104a65064]
+        ! : 9 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1064  [0x104a65950]  order_book.cpp:135
+        ! : 7 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 44,20  [0x104a650a4,0x104a6508c]  order_book.cpp:92
+        ! : 7 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 260  [0x104a6562c]  order_book.cpp:124
+        ! : 7 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 388,392  [0x104a66b6c,0x104a66b70]  __hash_table:1614
+        ! : 6 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 44  [0x104a64808]  order_book.cpp:69
+        ! : 6 operator new(unsigned long)  (in libc++abi.dylib) + 76  [0x18d266800]
+        ! : 5 ???  (in lob_bench)  load address 0x104a60000 + 0x4d50  [0x104a64d50]
+        ! : 5 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 16  [0x104a647ec]  order_book.cpp:67
+        ! : 5 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 680  [0x104a64a84]  order_book.cpp:85
+        ! : 5 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 288  [0x104a65648]  order_book.cpp:129
+        ! : 3 ???  (in lob_bench)  load address 0x104a60000 + 0x4d68  [0x104a64d68]
+        ! : 2 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 448  [0x104a65238]  order_book.cpp:99
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 36  [0x104a66838]  __tree:279
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 48  [0x104a66844]  __tree:281
+        ! : 2 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 244  [0x104a6561c]  order_book.cpp:120
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x506c  [0x104a6506c]
+        ! : 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 56  [0x104a64814]  order_book.cpp:70
+        ! : 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 76  [0x104a64828]  order_book.cpp:73
+        ! : 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 136  [0x104a65100]  order_book.cpp:99
+        ! : | 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 180  [0x18d0cba04]
+        ! : 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 196  [0x104a6513c]  order_book.cpp:99
+        ! : | 1 std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 64  [0x104a66854]  __tree:303
+        ! : 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 388  [0x104a651fc]  order_book.cpp:99
+        ! : | 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 672  [0x18d0d11dc]
+        ! : 1 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 932  [0x104a658cc]  order_book.cpp:130
+        ! : 1 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 940  [0x104a658d4]  order_book.cpp:131
+        ! 544 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 160  [0x104a61fd4]  bench.cpp:57
+        ! : 346 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 880  [0x104a65ef0]  order_book.cpp:147
+        ! : | 236 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 28,176,...  [0x104a652e0,0x104a65374,...]  order_book.cpp:110
+        ! : | 52 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 292  [0x104a653e8]  order_book.cpp:110
+        ! : | + 25 _xzm_free  (in libsystem_malloc.dylib) + 996,684,...  [0x18d0cc4fc,0x18d0cc3c4,...]
+        ! : | + 14 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + ! 8 _platform_memset  (in libsystem_platform.dylib) + 180,208  [0x18d2b9144,0x18d2b9160]
+        ! : | + ! 5 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x18d0e3878]
+        ! : | + ! 1 __bzero  (in libsystem_platform.dylib) + 0  [0x18d2b9030]
+        ! : | + 8 _free  (in libsystem_malloc.dylib) + 44,0,...  [0x18d0dbcfc,0x18d0dbcd0,...]
+        ! : | + 3 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | + 2 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | 49 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 144  [0x104a65354]  order_book.cpp:110
+        ! : | + 33 _xzm_free  (in libsystem_malloc.dylib) + 684,996,...  [0x18d0cc3c4,0x18d0cc4fc,...]
+        ! : | + 9 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + ! 6 _platform_memset  (in libsystem_platform.dylib) + 180,208  [0x18d2b9144,0x18d2b9160]
+        ! : | + ! 3 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x18d0e3878]
+        ! : | + 5 _free  (in libsystem_malloc.dylib) + 0,76,...  [0x18d0dbcd0,0x18d0dbd1c,...]
+        ! : | + 1 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | + 1 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | 5 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18d0cc730]
+        ! : | 2 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 0  [0x104a652c4]  order_book.cpp:102
+        ! : | 1 _free  (in libsystem_malloc.dylib) + 36  [0x18d0dbcf4]
+        ! : | 1 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 528  [0x104a654d4]  order_book.cpp:110
+        ! : |   1 std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench) + 32  [0x104a66d1c]  __tree:341
+        ! : 99 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 912  [0x104a65f10]  order_book.cpp:148
+        ! : | 52 _xzm_free  (in libsystem_malloc.dylib) + 996,684,...  [0x18d0cc4fc,0x18d0cc3c4,...]
+        ! : | 24 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + 21 _platform_memset  (in libsystem_platform.dylib) + 180,208  [0x18d2b9144,0x18d2b9160]
+        ! : | + 2 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x18d0e3878]
+        ! : | + 1 __bzero  (in libsystem_platform.dylib) + 0  [0x18d2b9030]
+        ! : | 15 _free  (in libsystem_malloc.dylib) + 96,0,...  [0x18d0dbd30,0x18d0dbcd0,...]
+        ! : | 5 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | 3 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : 32 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 172,40,...  [0x104a65c2c,0x104a65ba8,...]  order_book.cpp:140
+        ! : 13 ???  (in lob_bench)  load address 0x104a60000 + 0x4628  [0x104a64628]
+        ! : 11 ???  (in lob_bench)  load address 0x104a60000 + 0x4578  [0x104a64578]
+        ! : 6 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 0,24  [0x104a65b80,0x104a65b98]  order_book.cpp:139
+        ! : 4 ???  (in lob_bench)  load address 0x104a60000 + 0x460c  [0x104a6460c]
+        ! : 4 _xzm_free  (in libsystem_malloc.dylib) + 1560,1384  [0x18d0cc730,0x18d0cc680]
+        ! : 3 ???  (in lob_bench)  load address 0x104a60000 + 0x45d8  [0x104a645d8]
+        ! : 3 ???  (in lob_bench)  load address 0x104a60000 + 0x463c  [0x104a6463c]
+        ! : 3 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 260  [0x18d0d4a7c]
+        ! : 3 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 308  [0x104a653f8]  order_book.cpp:111
+        ! : 2 ???  (in lob_bench)  load address 0x104a60000 + 0x467c  [0x104a6467c]
+        ! : 2 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 592,604  [0x104a65dd0,0x104a65ddc]  order_book.cpp:146
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45a0  [0x104a645a0]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45ac  [0x104a645ac]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45b8  [0x104a645b8]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45c0  [0x104a645c0]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45c4  [0x104a645c4]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45d0  [0x104a645d0]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45e0  [0x104a645e0]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45f8  [0x104a645f8]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4614  [0x104a64614]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4630  [0x104a64630]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4644  [0x104a64644]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4654  [0x104a64654]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4678  [0x104a64678]
+        ! 261 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 320,404,...  [0x104a62074,0x104a620c8,...]  bench.cpp:61
+        ! 226 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 456  [0x104a620fc]  bench.cpp:61
+        ! : 63 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1324  [0x104a66448]  order_book.cpp:180
+        ! : | 22 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 76,328,...  [0x104a650c4,0x104a651c0,...]  order_book.cpp:99
+        ! : | 12 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 552  [0x104a652a0]  order_book.cpp:99
+        ! : | + 9 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! : | + ! 8 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | + ! : 3 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 336,364,...  [0x18d0d108c,0x18d0d10a8,...]
+        ! : | + ! : 2 DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib) + 8  [0x18d266c18]
+        ! : | + ! : 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 136  [0x18d0cb1e4]
+        ! : | + ! : 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 324  [0x18d0cba94]
+        ! : | + ! : 1 malloc_type_malloc  (in libsystem_malloc.dylib) + 84  [0x18d0bf084]
+        ! : | + ! 1 operator new(unsigned long)  (in libc++abi.dylib) + 48  [0x18d2667e4]
+        ! : | + 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 108,136  [0x104a66a54,0x104a66a70]  __hash_table:0
+        ! : | + 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 684  [0x104a66c94]  __hash_table:1601
+        ! : | 9 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x104a651a4]  order_book.cpp:99
+        ! : | + 6 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! : | + ! 6 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | + !   2 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212  [0x18d0cb230]
+        ! : | + !   2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 104,824  [0x18d0d0fa4,0x18d0d1274]
+        ! : | + !   1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 336  [0x18d0cbaa0]
+        ! : | + !   1 malloc_type_malloc  (in libsystem_malloc.dylib) + 32  [0x18d0bf050]
+        ! : | + 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 28  [0x104a66a04]  __hash_table:1568
+        ! : | + 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 128  [0x104a66a68]  __hash_table:1577
+        ! : | + 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 308  [0x104a66b1c]  __hash_table:1587
+        ! : | 7 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 216  [0x104a65150]  order_book.cpp:99
+        ! : | + 6 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | + ! 5 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 164,516,...  [0x18d0d0fe0,0x18d0d1140,...]
+        ! : | + ! 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 0  [0x18d0cb15c]
+        ! : | + 1 DYLD-STUB$$operator new(unsigned long)  (in lob_bench) + 4  [0x104a697f0]
+        ! : | 7 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 468  [0x104a6524c]  order_book.cpp:99
+        ! : | + 7 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | +   6 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 12,104,...  [0x18d0d0f48,0x18d0d0fa4,...]
+        ! : | +   1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8  [0x18d0cb958]
+        ! : | 2 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x104a64a7c]  order_book.cpp:81
+        ! : | + 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4dcc  [0x104a64dcc]
+        ! : | 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 12  [0x104a647e8]  order_book.cpp:67
+        ! : | 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 44  [0x104a64808]  order_book.cpp:69
+        ! : | 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 44  [0x104a650a4]  order_book.cpp:92
+        ! : | 1 operator new(unsigned long)  (in libc++abi.dylib) + 76  [0x18d266800]
+        ! : 59 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 644  [0x104a661a0]  order_book.cpp:177
+        ! : | 38 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 224,52,...  [0x104a653a4,0x104a652f8,...]  order_book.cpp:110
+        ! : | 13 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 144  [0x104a65354]  order_book.cpp:110
+        ! : | + 8 _xzm_free  (in libsystem_malloc.dylib) + 684,952,...  [0x18d0cc3c4,0x18d0cc4d0,...]
+        ! : | + 3 _free  (in libsystem_malloc.dylib) + 0,56,...  [0x18d0dbcd0,0x18d0dbd08,...]
+        ! : | + 1 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | +   1 _platform_memset  (in libsystem_platform.dylib) + 208  [0x18d2b9160]
+        ! : | 6 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 292  [0x104a653e8]  order_book.cpp:110
+        ! : | + 2 _free  (in libsystem_malloc.dylib) + 0,12  [0x18d0dbcd0,0x18d0dbcdc]
+        ! : | + 2 _xzm_free  (in libsystem_malloc.dylib) + 992,1240  [0x18d0cc4f8,0x18d0cc5f0]
+        ! : | + 1 DYLD-STUB$$operator delete(void*)  (in lob_bench) + 4  [0x104a697e4]
+        ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | +   1 _platform_memset  (in libsystem_platform.dylib) + 208  [0x18d2b9160]
+        ! : | 2 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18d0cc730]
+        ! : 33 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1520,1624,...  [0x104a6650c,0x104a66574,...]  order_book.cpp:169
+        ! : 17 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 172,56,...  [0x104a65fc8,0x104a65f54,...]  order_book.cpp:152
+        ! : 15 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 624  [0x104a6618c]  order_book.cpp:0
+        ! : 15 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 680  [0x104a661c4]  order_book.cpp:178
+        ! : | 8 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : | + 7 _platform_memset  (in libsystem_platform.dylib) + 208,180  [0x18d2b9160,0x18d2b9144]
+        ! : | + 1 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x18d0e3878]
+        ! : | 5 _xzm_free  (in libsystem_malloc.dylib) + 684,164,...  [0x18d0cc3c4,0x18d0cc1bc,...]
+        ! : | 1 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18d266bd8]
+        ! : | 1 _free  (in libsystem_malloc.dylib) + 36  [0x18d0dbcf4]
+        ! : 13 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 608  [0x104a6617c]  order_book.cpp:167
+        ! : 2 ???  (in lob_bench)  load address 0x104a60000 + 0x4628  [0x104a64628]
+        ! : 2 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 732  [0x104a64ab8]  order_book.cpp:86
+        ! : 2 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1660  [0x104a66598]  order_book.cpp:172
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4578  [0x104a64578]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45a8  [0x104a645a8]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4644  [0x104a64644]
+        ! : 1 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 572  [0x104a66158]  order_book.cpp:161
+        ! : 1 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 692  [0x104a661d0]  order_book.cpp:179
+        ! 85 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 140,204,...  [0x104a61fc0,0x104a62000,...]  bench.cpp:57
+        ! 62 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 256  [0x104a62034]  bench.cpp:57
+        ! : 15 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 644  [0x104a661a0]  order_book.cpp:177
+        ! : | 13 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 28,76,...  [0x104a652e0,0x104a65310,...]  order_book.cpp:110
+        ! : | 2 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 292  [0x104a653e8]  order_book.cpp:110
+        ! : |   2 _free  (in libsystem_malloc.dylib) + 44,76  [0x18d0dbcfc,0x18d0dbd1c]
+        ! : 14 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1324  [0x104a66448]  order_book.cpp:180
+        ! : | 5 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 104,76,...  [0x104a650e0,0x104a650c4,...]  order_book.cpp:99
+        ! : | 4 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 216  [0x104a65150]  order_book.cpp:99
+        ! : | + 4 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | +   2 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 180,192  [0x18d0cba04,0x18d0cba10]
+        ! : | +   2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88,260  [0x18d0d0f94,0x18d0d1040]
+        ! : | 2 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x104a651a4]  order_book.cpp:99
+        ! : | + 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 108  [0x104a66a54]  __hash_table:0
+        ! : | + 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! : | +   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | +     1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112  [0x18d0cb1cc]
+        ! : | 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 44  [0x104a650a4]  order_book.cpp:92
+        ! : | 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 468  [0x104a6524c]  order_book.cpp:99
+        ! : | + 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | +   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 468  [0x18d0d1110]
+        ! : | 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 552  [0x104a652a0]  order_book.cpp:99
+        ! : |   1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! : |     1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |       1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18d0d27e4]
+        ! : |         1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18d0d30cc]
+        ! : |           1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 200  [0x18d0d2c48]
+        ! : 9 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 624  [0x104a6618c]  order_book.cpp:0
+        ! : 7 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1520,1584,...  [0x104a6650c,0x104a6654c,...]  order_book.cpp:169
+        ! : 5 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 680  [0x104a661c4]  order_book.cpp:178
+        ! : | 4 _xzm_free  (in libsystem_malloc.dylib) + 352,780,...  [0x18d0cc278,0x18d0cc424,...]
+        ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! : |   1 _platform_memset  (in libsystem_platform.dylib) + 180  [0x18d2b9144]
+        ! : 4 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 608  [0x104a6617c]  order_book.cpp:167
+        ! : 3 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 172  [0x104a65fc8]  order_book.cpp:152
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4578  [0x104a64578]
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4678  [0x104a64678]
+        ! : 1 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 308  [0x104a653f8]  order_book.cpp:111
+        ! : 1 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 24  [0x104a65f34]  order_book.cpp:151
+        ! : 1 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 692  [0x104a661d0]  order_book.cpp:179
+        ! 56 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1332,1344,...  [0x104a65a5c,0x104a65a68,...]  order_book.cpp:136
+        ! 34 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 360,368,...  [0x104a6209c,0x104a620a4,...]  bench.cpp:59
+        ! 27 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 576  [0x104a652b8]  order_book.cpp:100
+        ! 24 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 552  [0x104a65da8]  order_book.cpp:149
+        ! 12 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 732,728  [0x104a64ab8,0x104a64ab4]  order_book.cpp:86
+        ! 10 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 1048,1052  [0x104a64bf4,0x104a64bf8]  order_book.cpp:90
+        ! 6 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 552  [0x104a66144]  order_book.cpp:181
+        ! 3 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 612  [0x104a62198]  bench.cpp:68
+        ! : 3 ???  (in lob_bench)  load address 0x104a60000 + 0x4764  [0x104a64764]
+        ! :   3 ???  (in lob_bench)  load address 0x104a60000 + 0x4764  [0x104a64764]
+        ! :     3 ???  (in lob_bench)  load address 0x104a60000 + 0x4770  [0x104a64770]
+        ! :       2 ???  (in lob_bench)  load address 0x104a60000 + 0x4770  [0x104a64770]
+        ! :       | 2 ???  (in lob_bench)  load address 0x104a60000 + 0x47a4  [0x104a647a4]
+        ! :       |   1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! :       |   + 1 _platform_memset  (in libsystem_platform.dylib) + 208  [0x18d2b9160]
+        ! :       |   1 _xzm_free  (in libsystem_malloc.dylib) + 996  [0x18d0cc4fc]
+        ! :       1 ???  (in lob_bench)  load address 0x104a60000 + 0x47a4  [0x104a647a4]
+        ! :         1 _xzm_free  (in libsystem_malloc.dylib) + 564  [0x18d0cc34c]
+        ! 2 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 572  [0x104a62170]  bench.cpp:68
+        ! : 1 _free  (in libsystem_malloc.dylib) + 0  [0x18d0dbcd0]
+        ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 996  [0x18d0cc4fc]
+        ! 1 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 880  [0x104a65898]  order_book.cpp:137
+        41 main  (in lob_bench) + 960  [0x104a611c0]  bench.cpp:141
+        ! 13 lob::bench::RealisticFlow::generate(unsigned long, lob::bench::FlowStats&)  (in lob_bench) + 224  [0x104a61d10]  realistic_flow.h:36
+        ! : 4 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 552  [0x104a652a0]  order_book.cpp:99
+        ! : | 3 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! : | + 3 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : | +   2 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 80  [0x18d0cb1ac]
+        ! : | +   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 128  [0x18d0d0fbc]
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 684  [0x104a66c94]  __hash_table:1601
+        ! : 3 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 216  [0x104a65150]  order_book.cpp:99
+        ! : | 3 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 144  [0x18d0cb1ec]
+        ! : |   1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 756  [0x18d0d2994]
+        ! : |   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 468  [0x18d0d1110]
+        ! : 2 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x104a64a58]  order_book.cpp:82
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4f80  [0x104a64f80]
+        ! : | + 1 ???  (in lob_bench)  load address 0x104a60000 + 0x45f8  [0x104a645f8]
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4d80  [0x104a64d80]
+        ! : 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x104a651a4]  order_book.cpp:99
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! : |   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |     1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112  [0x18d0cb1cc]
+        ! : 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 468  [0x104a6524c]  order_book.cpp:99
+        ! : | 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 680  [0x18d0d2e28]
+        ! : 1 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 36  [0x104a6554c]  order_book.cpp:116
+        ! : 1 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 244  [0x104a6561c]  order_book.cpp:120
+        ! 11 lob::bench::RealisticFlow::generate(unsigned long, lob::bench::FlowStats&)  (in lob_bench) + 288  [0x104a61d50]  realistic_flow.h:37
+        ! : 3 lob::bench::RealisticFlow::observe(lob::test::Op const&, std::vector<lob::Event> const&, lob::bench::FlowStats&)  (in lob_bench) + 912  [0x104a639b8]  realistic_flow.h:0
+        ! : | 3 lob::bench::RealisticFlow::add(lob::bench::RealisticFlow::Live const&)  (in lob_bench) + 80  [0x104a63e74]  realistic_flow.h:152
+        ! : |   3 std::__hash_table<std::__hash_value_type<unsigned long long, unsigned long>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a641e8]  __hash_table:1586
+        ! : |     3 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |       1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212  [0x18d0cb230]
+        ! : |       1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8  [0x18d0cb958]
+        ! : |       1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 260  [0x18d0d1040]
+        ! : 2 lob::bench::RealisticFlow::observe(lob::test::Op const&, std::vector<lob::Event> const&, lob::bench::FlowStats&)  (in lob_bench) + 60  [0x104a63664]  realistic_flow.h:118
+        ! : 2 lob::bench::RealisticFlow::observe(lob::test::Op const&, std::vector<lob::Event> const&, lob::bench::FlowStats&)  (in lob_bench) + 100  [0x104a6368c]  realistic_flow.h:120
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4658  [0x104a64658]
+        ! : | 1 lob::bench::RealisticFlow::remove(unsigned long long)  (in lob_bench) + 272  [0x104a6405c]  realistic_flow.h:159
+        ! : |   1 _xzm_free  (in libsystem_malloc.dylib) + 120  [0x18d0cc190]
+        ! : 1 lob::bench::RealisticFlow::observe(lob::test::Op const&, std::vector<lob::Event> const&, lob::bench::FlowStats&)  (in lob_bench) + 864  [0x104a63988]  realistic_flow.h:128
+        ! : 1 lob::bench::RealisticFlow::observe(lob::test::Op const&, std::vector<lob::Event> const&, lob::bench::FlowStats&)  (in lob_bench) + 232  [0x104a63710]  realistic_flow.h:135
+        ! : 1 lob::bench::RealisticFlow::observe(lob::test::Op const&, std::vector<lob::Event> const&, lob::bench::FlowStats&)  (in lob_bench) + 176  [0x104a636d8]  realistic_flow.h:143
+        ! : | 1 lob::bench::RealisticFlow::remove(unsigned long long)  (in lob_bench) + 272  [0x104a6405c]  realistic_flow.h:159
+        ! : |   1 _xzm_free  (in libsystem_malloc.dylib) + 996  [0x18d0cc4fc]
+        ! : 1 lob::bench::RealisticFlow::remove(unsigned long long)  (in lob_bench) + 272  [0x104a6405c]  realistic_flow.h:159
+        ! :   1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! :     1 _platform_memset  (in libsystem_platform.dylib) + 208  [0x18d2b9160]
+        ! 9 lob::bench::RealisticFlow::generate(unsigned long, lob::bench::FlowStats&)  (in lob_bench) + 172  [0x104a61cdc]  realistic_flow.h:34
+        ! : 7 lob::bench::RealisticFlow::next()  (in lob_bench) + 848,668,...  [0x104a631c8,0x104a63114,...]  realistic_flow.h:80
+        ! : 1 lob::bench::RealisticFlow::next()  (in lob_bench) + 684  [0x104a63124]  realistic_flow.h:0
+        ! : 1 lob::bench::RealisticFlow::next()  (in lob_bench) + 568  [0x104a630b0]  realistic_flow.h:73
+        ! 5 lob::bench::RealisticFlow::generate(unsigned long, lob::bench::FlowStats&)  (in lob_bench) + 244  [0x104a61d24]  realistic_flow.h:36
+        ! : 3 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 912  [0x104a65f10]  order_book.cpp:148
+        ! : | 2 _xzm_free  (in libsystem_malloc.dylib) + 232,996  [0x18d0cc200,0x18d0cc4fc]
+        ! : | 1 _free  (in libsystem_malloc.dylib) + 76  [0x18d0dbd1c]
+        ! : 2 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 880  [0x104a65ef0]  order_book.cpp:147
+        ! :   2 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 76,224  [0x104a65310,0x104a653a4]  order_book.cpp:110
+        ! 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 576  [0x104a652b8]  order_book.cpp:100
+        ! 1 lob::bench::RealisticFlow::generate(unsigned long, lob::bench::FlowStats&)  (in lob_bench) + 136  [0x104a61cb8]  realistic_flow.h:38
+        ! 1 lob::bench::RealisticFlow::next()  (in lob_bench) + 936  [0x104a63220]  realistic_flow.h:105
+        19 main  (in lob_bench) + 2692  [0x104a61884]  bench.cpp:164
+        ! 6 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 428  [0x104a620e0]  bench.cpp:61
+        ! : 2 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 76,344  [0x104a650c4,0x104a651d0]  order_book.cpp:99
+        ! : 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x104a64a7c]  order_book.cpp:81
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4f80  [0x104a64f80]
+        ! : |   1 ???  (in lob_bench)  load address 0x104a60000 + 0x7248  [0x104a67248]
+        ! : |     1 _xzm_free  (in libsystem_malloc.dylib) + 952  [0x18d0cc4d0]
+        ! : 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x104a64a58]  order_book.cpp:82
+        ! : | 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4dcc  [0x104a64dcc]
+        ! : 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 468  [0x104a6524c]  order_book.cpp:99
+        ! : | 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 192  [0x18d0cba10]
+        ! : 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 552  [0x104a652a0]  order_book.cpp:99
+        ! :   1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! :     1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! :       1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88  [0x18d0d0f94]
+        ! 5 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 340  [0x104a62088]  bench.cpp:61
+        ! : 4 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 880  [0x104a65ef0]  order_book.cpp:147
+        ! : | 3 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 28,52,...  [0x104a652e0,0x104a652f8,...]  order_book.cpp:110
+        ! : | 1 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 292  [0x104a653e8]  order_book.cpp:110
+        ! : |   1 _xzm_free  (in libsystem_malloc.dylib) + 164  [0x18d0cc1bc]
+        ! : 1 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 912  [0x104a65f10]  order_book.cpp:148
+        ! :   1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! :     1 _platform_memset  (in libsystem_platform.dylib) + 180  [0x18d2b9144]
+        ! 4 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 228  [0x104a62018]  bench.cpp:57
+        ! : 2 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 216  [0x104a65150]  order_book.cpp:99
+        ! : | 2 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 364  [0x18d0d10a8]
+        ! : |   1 malloc_type_malloc  (in libsystem_malloc.dylib) + 28  [0x18d0bf04c]
+        ! : 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x104a651a4]  order_book.cpp:99
+        ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! : |   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |     1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 420  [0x18d0d10e0]
+        ! : 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 468  [0x104a6524c]  order_book.cpp:99
+        ! :   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! :     1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8  [0x18d0cb958]
+        ! 1 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 160  [0x104a61fd4]  bench.cpp:57
+        ! : 1 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 880  [0x104a65ef0]  order_book.cpp:147
+        ! :   1 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 284  [0x104a653e0]  order_book.cpp:110
+        ! 1 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 456  [0x104a620fc]  bench.cpp:61
+        ! : 1 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1324  [0x104a66448]  order_book.cpp:180
+        ! :   1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 44  [0x104a650a4]  order_book.cpp:92
+        ! 1 (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench) + 404  [0x104a620c8]  bench.cpp:61
+        ! 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 576  [0x104a652b8]  order_book.cpp:100
+        12 main  (in lob_bench) + 1340  [0x104a6133c]  bench.cpp:155
+        ! 4 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x104a677b4]  order_book.cpp:100
+        ! : 3 std::__hash_table<std::__hash_value_type<unsigned long long, lob::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a691f4]  __hash_table:1586
+        ! : | 3 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! : |   2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 516,672  [0x18d0d1140,0x18d0d11dc]
+        ! : |   1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8  [0x18d0cb958]
+        ! : 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 32  [0x104a69104]  __hash_table:1569
+        ! 3 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 112,328,...  [0x104a676f8,0x104a677d0,...]  order_book.cpp:100
+        ! 2 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 216  [0x104a67760]  order_book.cpp:100
+        ! : 2 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! :   1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 212  [0x18d0cb230]
+        ! :   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 652  [0x18d0d11c8]
+        ! 2 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 552  [0x104a678b0]  order_book.cpp:100
+        ! : 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a691f4]  __hash_table:1586
+        ! :   2 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! :     2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 268,312  [0x18d0d1048,0x18d0d1074]
+        ! 1 ???  (in lob_bench)  load address 0x104a60000 + 0x5064  [0x104a65064]
+        10 main  (in lob_bench) + 1248  [0x104a612e0]  bench.cpp:154
+        ! 2 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x104a651a4]  order_book.cpp:99
+        ! : 2 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! :   2 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! :     2 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 364,468  [0x18d0d10a8,0x18d0d1110]
+        ! 2 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 328,356  [0x104a651c0,0x104a651dc]  order_book.cpp:99
+        ! 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x104a64a7c]  order_book.cpp:81
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4f80  [0x104a64f80]
+        ! :   1 ???  (in lob_bench)  load address 0x104a60000 + 0x71c0  [0x104a671c0]
+        ! 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x104a64a58]  order_book.cpp:82
+        ! : 1 ???  (in lob_bench)  load address 0x104a60000 + 0x4e04  [0x104a64e04]
+        ! 1 lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 680  [0x104a64a84]  order_book.cpp:85
+        ! 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 468  [0x104a6524c]  order_book.cpp:99
+        ! : 1 operator new(unsigned long)  (in libc++abi.dylib) + 36  [0x18d2667d8]
+        ! 1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 552  [0x104a652a0]  order_book.cpp:99
+        ! : 1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        ! :   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        ! :     1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 8  [0x18d0cb958]
+        ! 1 lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 24  [0x104a65540]  order_book.cpp:115
+        4 main  (in lob_bench) + 1360  [0x104a61350]  bench.cpp:155
+        ! 2 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 912  [0x104a68520]  order_book.cpp:149
+        ! : 1 _free  (in libsystem_malloc.dylib) + 12  [0x18d0dbcdc]
+        ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        ! :   1 _platform_memset  (in libsystem_platform.dylib) + 208  [0x18d2b9160]
+        ! 1 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 140  [0x104a6821c]  order_book.cpp:141
+        ! 1 lob::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 880  [0x104a68500]  order_book.cpp:148
+        !   1 lob::OrderBook::erase_resting(lob::OrderBook::Locator const&)  (in lob_bench) + 292  [0x104a679f8]  order_book.cpp:111
+        !     1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        !       1 _platform_memset  (in libsystem_platform.dylib) + 180  [0x18d2b9144]
+        3 main  (in lob_bench) + 1268  [0x104a612f4]  bench.cpp:154
+        ! 2 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 880  [0x104a65ef0]  order_book.cpp:147
+        ! : 1 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 144  [0x104a65354]  order_book.cpp:110
+        ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 196  [0x18d0cc1dc]
+        ! : 1 lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 216  [0x104a6539c]  order_book.cpp:110
+        ! 1 lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 912  [0x104a65f10]  order_book.cpp:148
+        !   1 _xzm_free  (in libsystem_malloc.dylib) + 996  [0x18d0cc4fc]
+        3 main  (in lob_bench) + 2140  [0x104a6165c]  bench.cpp:160
+        ! 3 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18d1c46f0]
+        !   3 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d14bd60]
+        !     3 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d13e16c]
+        !       3 mach_continuous_time  (in libsystem_kernel.dylib) + 96,100  [0x18d26c084,0x18d26c088]
+        2 main  (in lob_bench) + 1292  [0x104a6130c]  bench.cpp:154
+        ! 1 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 680  [0x104a661c4]  order_book.cpp:178
+        ! : 1 _free  (in libsystem_malloc.dylib) + 104  [0x18d0dbd38]
+        ! 1 lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1324  [0x104a66448]  order_book.cpp:180
+        !   1 lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 552  [0x104a652a0]  order_book.cpp:99
+        !     1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        !       1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        !         1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 348  [0x18d0d1098]
+        2 main  (in lob_bench) + 1252  [0x104a612e4]  bench.cpp:154
+        2 main  (in lob_bench) + 2132  [0x104a61654]  bench.cpp:160
+        ! 2 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18d1c46f0]
+        !   2 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d14bd60]
+        !     2 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d13e16c]
+        !       2 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x18d26c084]
+        1 main  (in lob_bench) + 1384  [0x104a61368]  bench.cpp:155
+        ! 1 lob::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench) + 1324  [0x104a68a58]  order_book.cpp:181
+        !   1 lob::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x104a677b4]  order_book.cpp:100
+        !     1 std::__hash_table<std::__hash_value_type<unsigned long long, lob::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a691f4]  __hash_table:1586
+        !       1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        !         1 malloc_type_malloc  (in libsystem_malloc.dylib) + 28  [0x18d0bf04c]
+        1 main  (in lob_bench) + 1552  [0x104a61410]  bench.cpp:156
+
+Total number in stack (recursive counted multiple, when >=5):
+        40       _xzm_free  (in libsystem_malloc.dylib) + 0  [0x18d0cc118]
+        37       dyld4::PrebuiltLoader::loadDependents(Diagnostics&, dyld4::RuntimeState&, dyld4::Loader::LoadOptions const&)  (in dyld) + 424  [0x18cf36614]
+        37       operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18d2667e8]
+        28       _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 0  [0x18d0d0f3c]
+        24       _free  (in libsystem_malloc.dylib) + 0  [0x18d0dbcd0]
+        24       _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d0cc278]
+        23       _platform_memset  (in libsystem_platform.dylib) + 0  [0x18d2b9090]
+        18       _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 0  [0x18d0cb950]
+        17       <deduplicated_symbol>  (in libsystem_malloc.dylib) + 0  [0x18d0cb15c]
+        16       operator new(unsigned long)  (in libc++abi.dylib) + 0  [0x18d2667b4]
+        15       std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 272  [0x104a66af8]  __hash_table:1586
+        14       DYLD-STUB$$free  (in libc++abi.dylib) + 0  [0x18d266bd0]
+        13       malloc_type_malloc  (in libsystem_malloc.dylib) + 0  [0x18d0bf030]
+        12       DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 0  [0x18d0e3870]
+        12       DYLD-STUB$$operator delete(void*)  (in lob_bench) + 0  [0x104a697e0]
+        10       DYLD-STUB$$operator new(unsigned long)  (in lob_bench) + 0  [0x104a697ec]
+        8       DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib) + 0  [0x18d266c10]
+        8       _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 0  [0x18d0d2b80]
+        8       lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 0  [0x104a652c4]  order_book.cpp:110
+        8       lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 468  [0x104a6524c]  order_book.cpp:99
+        8       lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 552  [0x104a652a0]  order_book.cpp:99
+        7       ???  (in lob_bench)  load address 0x104a60000 + 0x4578  [0x104a64578]
+        7       ???  (in lob_bench)  load address 0x104a60000 + 0x4628  [0x104a64628]
+        7       ???  (in lob_bench)  load address 0x104a60000 + 0x4f80  [0x104a64f80]
+        7       lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 300  [0x104a651a4]  order_book.cpp:99
+        6       ???  (in lob_bench)  load address 0x104a60000 + 0x45d0  [0x104a645d0]
+        6       ???  (in lob_bench)  load address 0x104a60000 + 0x4dcc  [0x104a64dcc]
+        6       _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18d0d27e4]
+        6       lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 880  [0x104a65ef0]  order_book.cpp:147
+        6       lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 0  [0x104a65078]  order_book.cpp:99
+        6       lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 216  [0x104a65150]  order_book.cpp:99
+        6       std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 0  [0x104a669e8]  __hash_table:0
+        5       ???  (in lob_bench)  load address 0x104a60000 + 0x45ac  [0x104a645ac]
+        5       ???  (in lob_bench)  load address 0x104a60000 + 0x45f8  [0x104a645f8]
+        5       ???  (in lob_bench)  load address 0x104a60000 + 0x4678  [0x104a64678]
+        5       ???  (in lob_bench)  load address 0x104a60000 + 0x4d80  [0x104a64d80]
+        5       ???  (in lob_bench)  load address 0x104a60000 + 0x4e04  [0x104a64e04]
+        5       ???  (in lob_bench)  load address 0x104a60000 + 0x71c0  [0x104a671c0]
+        5       ???  (in lob_bench)  load address 0x104a60000 + 0x7248  [0x104a67248]
+        5       _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 0  [0x18d0d38e8]
+        5       _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 336  [0x18d0d30cc]
+        5       lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench) + 912  [0x104a65f10]  order_book.cpp:148
+        5       lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench) + 292  [0x104a653e8]  order_book.cpp:110
+        5       lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 636  [0x104a64a58]  order_book.cpp:82
+        5       lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench) + 672  [0x104a64a7c]  order_book.cpp:81
+        5       lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench) + 0  [0x104a65078]  order_book.cpp:92
+        5       std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 0  [0x104a669e8]  __hash_table:1568
+        5       std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 0  [0x104a669e8]  __hash_table:1587
+        5       std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench) + 0  [0x104a669e8]  __hash_table:1601
+
+Sort by top of stack, same collapsed (when >= 5):
+        lob::baseline::OrderBook::erase_resting(lob::baseline::OrderBook::Locator const&)  (in lob_bench)        1018
+        _xzm_free  (in libsystem_malloc.dylib)        662
+        lob::baseline::OrderBook::rest(lob::Side, unsigned long long, long long, long long)  (in lob_bench)        647
+        _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib)        580
+        lob::baseline::OrderBook::submit(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench)        417
+        (anonymous namespace)::one_rep<lob::baseline::OrderBook>(std::vector<lob::test::Op> const&, unsigned long, (anonymous namespace)::Series&, bool)  (in lob_bench)        381
+        lob::baseline::OrderBook::execute(lob::NewOrder const&, std::vector<lob::Event>&)  (in lob_bench)        253
+        _platform_memset  (in libsystem_platform.dylib)        249
+        _xzm_xzone_malloc  (in libsystem_malloc.dylib)        218
+        <deduplicated_symbol>  (in libsystem_malloc.dylib)        216
+        lob::baseline::OrderBook::cancel(unsigned long long, std::vector<lob::Event>&)  (in lob_bench)        190
+        std::__hash_table<std::__hash_value_type<unsigned long long, lob::baseline::OrderBook::Locator>>::__emplace_unique_key_args<unsigned long long, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>, std::tuple<>>(unsigned long long const&, std::piecewise_construct_t const&, std::tuple<unsigned long long const&>&&, std::tuple<>&&)  (in lob_bench)        187
+        _free  (in libsystem_malloc.dylib)        185
+        _dyld_start  (in dyld)        143
+        lob::baseline::OrderBook::modify(unsigned long long, long long, long long, std::vector<lob::Event>&)  (in lob_bench)        113
+        operator new(unsigned long)  (in libc++abi.dylib)        94
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4628  [0x104a64628]        91
+        malloc_type_malloc  (in libsystem_malloc.dylib)        87
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4e04  [0x104a64e04]        73
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4e0c  [0x104a64e0c]        55
+        DYLD-STUB$$operator new(unsigned long)  (in lob_bench)        51
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4f74  [0x104a64f74]        48
+        DYLD-STUB$$free  (in libc++abi.dylib)        44
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4dcc  [0x104a64dcc]        41
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4d80  [0x104a64d80]        39
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4578  [0x104a64578]        37
+        DYLD-STUB$$operator delete(void*)  (in lob_bench)        36
+        ???  (in lob_bench)  load address 0x104a60000 + 0x5064  [0x104a65064]        32
+        DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib)        32
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4db8  [0x104a64db8]        26
+        ???  (in lob_bench)  load address 0x104a60000 + 0x504c  [0x104a6504c]        24
+        ???  (in lob_bench)  load address 0x104a60000 + 0x463c  [0x104a6463c]        18
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4d68  [0x104a64d68]        18
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4678  [0x104a64678]        16
+        _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib)        16
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4df0  [0x104a64df0]        14
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4e14  [0x104a64e14]        14
+        DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib)        14
+        ???  (in lob_bench)  load address 0x104a60000 + 0x45d0  [0x104a645d0]        13
+        ???  (in lob_bench)  load address 0x104a60000 + 0x45ac  [0x104a645ac]        12
+        ???  (in lob_bench)  load address 0x104a60000 + 0x71c0  [0x104a671c0]        12
+        std::__tree_balance_after_insert[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench)        12
+        _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib)        11
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4d50  [0x104a64d50]        10
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4f6c  [0x104a64f6c]        10
+        ???  (in lob_bench)  load address 0x104a60000 + 0x712c  [0x104a6712c]        10
+        lob::bench::RealisticFlow::next()  (in lob_bench)        10
+        ???  (in lob_bench)  load address 0x104a60000 + 0x45d8  [0x104a645d8]        9
+        ???  (in lob_bench)  load address 0x104a60000 + 0x45f8  [0x104a645f8]        9
+        ???  (in lob_bench)  load address 0x104a60000 + 0x460c  [0x104a6460c]        8
+        ???  (in lob_bench)  load address 0x104a60000 + 0x45b8  [0x104a645b8]        7
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4630  [0x104a64630]        7
+        ???  (in lob_bench)  load address 0x104a60000 + 0x713c  [0x104a6713c]        7
+        _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib)        7
+        mach_msg2_trap  (in dyld)        7
+        _xzm_chunk_list_pop  (in libsystem_malloc.dylib)        6
+        ???  (in lob_bench)  load address 0x104a60000 + 0x467c  [0x104a6467c]        5
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4680  [0x104a64680]        5
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4dd0  [0x104a64dd0]        5
+        ???  (in lob_bench)  load address 0x104a60000 + 0x4e60  [0x104a64e60]        5
+        _xzm_chunk_list_push  (in libsystem_malloc.dylib)        5
+        mach_continuous_time  (in libsystem_kernel.dylib)        5
+        std::__tree_remove[abi:nqe210106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in lob_bench)        5
+
+Binary images description not available
+

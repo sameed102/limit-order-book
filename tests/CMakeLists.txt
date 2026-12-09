@@ -5,7 +5,7 @@ FetchContent_Declare(googletest
 set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(lob_tests test_order_book.cpp test_differential.cpp test_invariants.cpp)
+add_executable(lob_tests test_order_book.cpp test_differential.cpp test_invariants.cpp test_id_table.cpp)
 target_include_directories(lob_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(lob_tests PRIVATE lob lob_warnings GTest::gtest_main)
 

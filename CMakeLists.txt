@@ -11,6 +11,7 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 option(LOB_BUILD_TESTS "Build the unit and randomized tests" ON)
+option(LOB_BUILD_BENCH "Build the benchmark" ON)
 option(LOB_SANITIZE "Build everything with AddressSanitizer + UBSan" OFF)
 
 if(LOB_SANITIZE)
@@ -32,4 +33,8 @@ target_link_libraries(lob_demo PRIVATE lob lob_warnings)
 if(LOB_BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
+endif()
+
+if(LOB_BUILD_BENCH)
+  add_subdirectory(bench)
 endif()

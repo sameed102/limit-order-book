@@ -34,8 +34,9 @@ Qty OrderBook::match(Book& book, Side aggressor, OrderId id, Price limit, Qty qt
         if (!crosses(aggressor, limit, px)) break;
 
         Level& level = level_it->second;
-        while (qty > 0 && !level.orders.empty()) {
-            Order& resting = level.orders.front();  // oldest order at this price
+        while (qty > 0 && level.head != kNil) {
+            const Handle h = level.head;  // oldest order at this price
+            Node& resting = pool_[h];
             const Qty fill = std::min(qty, resting.qty);
             out.push_back(Event::trade(id, resting.id, aggressor, px, fill));  // resting price
             qty -= fill;
@@ -43,10 +44,11 @@ Qty OrderBook::match(Book& book, Side aggressor, OrderId id, Price limit, Qty qt
             level.total -= fill;
             if (resting.qty == 0) {
                 index_.erase(resting.id);
-                level.orders.pop_front();
+                unlink(level, h);
+                free_node(h);
             }
         }
-        if (level.orders.empty()) book.erase(level_it);
+        if (level.head == kNil) book.erase(level_it);
     }
     return qty;
 }
@@ -90,31 +92,61 @@ void OrderBook::execute(const NewOrder& o, std::vector<Event>& out) {
     }
 }
 
+OrderBook::Handle OrderBook::alloc_node() {
+    if (free_head_ != kNil) {
+        const Handle h = free_head_;
+        free_head_ = pool_[h].prev;
+        return h;
+    }
+    pool_.emplace_back();
+    return static_cast<Handle>(pool_.size() - 1);
+}
+
+void OrderBook::free_node(Handle h) {
+    pool_[h].prev = free_head_;
+    free_head_ = h;
+}
+
+void OrderBook::link_back(Level& level, Handle h) {
+    pool_[h].prev = level.tail;
+    pool_[h].next = kNil;
+    if (level.tail != kNil) pool_[level.tail].next = h; else level.head = h;
+    level.tail = h;
+}
+
+void OrderBook::unlink(Level& level, Handle h) {
+    const Node& n = pool_[h];
+    if (n.prev != kNil) pool_[n.prev].next = n.next; else level.head = n.next;
+    if (n.next != kNil) pool_[n.next].prev = n.prev; else level.tail = n.prev;
+}
+
 void OrderBook::rest(Side side, OrderId id, Price price, Qty qty) {
     auto place = [&](auto& book) {
         Level& level = book[price];
-        level.orders.push_back({id, qty});  // back of the queue: newest, lowest priority
+        const Handle h = alloc_node();  // may grow pool_, so take the reference afterwards
+        pool_[h] = {id, qty, price, &level, kNil, kNil, side};
+        link_back(level, h);  // back of the queue: newest, lowest priority
         level.total += qty;
-        index_[id] = {side, price, std::prev(level.orders.end())};
+        index_.insert(id, h);
     };
     if (side == Side::Buy) place(bids_); else place(asks_);
 }
 
-void OrderBook::erase_resting(const Locator& loc) {
-    auto drop = [&](auto& book) {
-        auto level_it = book.find(loc.price);
-        Level& level = level_it->second;
-        level.total -= loc.it->qty;
-        level.orders.erase(loc.it);
-        if (level.orders.empty()) book.erase(level_it);
-    };
-    if (loc.side == Side::Buy) drop(bids_); else drop(asks_);
+void OrderBook::erase_resting(Handle h) {
+    const Node& n = pool_[h];
+    Level& level = *n.level;
+    level.total -= n.qty;
+    unlink(level, h);
+    if (level.head == kNil) {
+        if (n.side == Side::Buy) bids_.erase(n.price); else asks_.erase(n.price);
+    }
+    free_node(h);
 }
 
 // ---------------------------------------------------------------- public API
 
 void OrderBook::submit(const NewOrder& o, std::vector<Event>& out) {
-    if (index_.count(o.id)) {
+    if (index_.find(o.id) != kNil) {
         out.push_back(Event::rejected(o.id, RejectReason::DuplicateId));
         return;
     }
@@ -138,20 +170,20 @@ void OrderBook::submit(const NewOrder& o, std::vector<Event>& out) {
 }
 
 void OrderBook::cancel(OrderId id, std::vector<Event>& out) {
-    const auto it = index_.find(id);
-    if (it == index_.end()) {
+    const Handle h = index_.find(id);
+    if (h == kNil) {
         out.push_back(Event::rejected(id, RejectReason::UnknownOrder));
         return;
     }
-    const Locator loc = it->second;
-    out.push_back(Event::cancelled(id, loc.side, loc.price, loc.it->qty, CancelReason::UserRequested));
-    erase_resting(loc);
-    index_.erase(it);
+    const Node& n = pool_[h];
+    out.push_back(Event::cancelled(id, n.side, n.price, n.qty, CancelReason::UserRequested));
+    erase_resting(h);
+    index_.erase(id);
 }
 
 void OrderBook::modify(OrderId id, Price new_price, Qty new_qty, std::vector<Event>& out) {
-    const auto it = index_.find(id);
-    if (it == index_.end()) {
+    const Handle h = index_.find(id);
+    if (h == kNil) {
         out.push_back(Event::rejected(id, RejectReason::UnknownOrder));
         return;
     }
@@ -164,21 +196,21 @@ void OrderBook::modify(OrderId id, Price new_price, Qty new_qty, std::vector<Eve
         return;
     }
 
-    const Locator loc = it->second;
-    if (new_price == loc.price && new_qty <= loc.it->qty) {
+    Node& n = pool_[h];
+    if (new_price == n.price && new_qty <= n.qty) {
         // Pure size reduction: edit in place, queue position untouched.
-        auto& level = (loc.side == Side::Buy ? bids_.find(loc.price)->second : asks_.find(loc.price)->second);
-        level.total -= loc.it->qty - new_qty;
-        loc.it->qty = new_qty;
-        out.push_back(Event::modified(id, loc.side, new_price, new_qty, true));
+        n.level->total -= n.qty - new_qty;
+        n.qty = new_qty;
+        out.push_back(Event::modified(id, n.side, new_price, new_qty, true));
         return;
     }
 
     // Price change or size increase: cancel and re-enter as a fresh limit order (may now cross).
-    erase_resting(loc);
-    index_.erase(it);
-    out.push_back(Event::modified(id, loc.side, new_price, new_qty, false));
-    execute({id, loc.side, OrderType::Limit, new_price, new_qty}, out);
+    const Side side = n.side;
+    erase_resting(h);
+    index_.erase(id);
+    out.push_back(Event::modified(id, side, new_price, new_qty, false));
+    execute({id, side, OrderType::Limit, new_price, new_qty}, out);
 }
 
 // ---------------------------------------------------------------- queries

@@ -1,0 +1,11 @@
+cpu:      Apple M3
+compiler: Apple LLVM 21.0.0 (clang-2100.1.1.101)
+build:    Release  -O3 -DNDEBUG
+run:      2000000 orders (200000 warm-up, 1800000 measured), 15 reps, seed 42
+flow:     34.0% cancels, 4.0% modifies, 62.0% submits, 506969 trades (0.25 per order), cancel hit rate 100.0%, 1731 orders resting at end
+check:    baseline and current engines emit identical events for all 2000000 orders
+timer: back-to-back now() median 0 ns, p99 42 ns (latency numbers include this)
+
+baseline     18.60 M ord/s (min 17.83, max 18.81) | latency ns: p50 42  p90 83  p99 125  p99.9 417  max 66458
+current      44.12 M ord/s (min 43.50, max 44.28) | latency ns: p50 0  p90 42  p99 83  p99.9 166  max 38583
+speedup:  2.37x throughput (median)
