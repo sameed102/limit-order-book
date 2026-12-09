@@ -1,0 +1,240 @@
+#include "lob/order_book.h"
+
+#include <algorithm>
+#include <limits>
+#include <ostream>
+
+namespace lob {
+
+namespace {
+
+// Does a resting price satisfy the aggressor's limit?
+bool crosses(Side aggressor, Price limit, Price resting) {
+    return aggressor == Side::Buy ? resting <= limit : resting >= limit;
+}
+
+CancelReason remainder_reason(OrderType t) {
+    switch (t) {
+        case OrderType::Market: return CancelReason::MarketRemainder;
+        case OrderType::IOC: return CancelReason::IocRemainder;
+        default: return CancelReason::FokUnfillable;
+    }
+}
+
+}  // namespace
+
+// ---------------------------------------------------------------- matching core
+
+template <class Book>
+Qty OrderBook::match(Book& book, Side aggressor, OrderId id, Price limit, Qty qty,
+                     std::vector<Event>& out) {
+    while (qty > 0 && !book.empty()) {
+        auto level_it = book.begin();  // best price on the opposite side
+        const Price px = level_it->first;
+        if (!crosses(aggressor, limit, px)) break;
+
+        Level& level = level_it->second;
+        while (qty > 0 && !level.orders.empty()) {
+            Order& resting = level.orders.front();  // oldest order at this price
+            const Qty fill = std::min(qty, resting.qty);
+            out.push_back(Event::trade(id, resting.id, aggressor, px, fill));  // resting price
+            qty -= fill;
+            resting.qty -= fill;
+            level.total -= fill;
+            if (resting.qty == 0) {
+                index_.erase(resting.id);
+                level.orders.pop_front();
+            }
+        }
+        if (level.orders.empty()) book.erase(level_it);
+    }
+    return qty;
+}
+
+// Liquidity the aggressor could take at its limit or better, stopping early once `need` is covered.
+template <class Book>
+Qty OrderBook::available(const Book& book, Side aggressor, Price limit, Qty need) {
+    Qty sum = 0;
+    for (const auto& [px, level] : book) {
+        if (!crosses(aggressor, limit, px)) break;
+        sum += level.total;
+        if (sum >= need) break;
+    }
+    return sum;
+}
+
+// Match against the book, then rest or cancel the remainder according to the order type.
+// The caller has already validated the order and emitted Accepted (or Modify).
+void OrderBook::execute(const NewOrder& o, std::vector<Event>& out) {
+    const bool buy = o.side == Side::Buy;
+    const Price limit = o.type == OrderType::Market
+                            ? (buy ? std::numeric_limits<Price>::max() : std::numeric_limits<Price>::min())
+                            : o.price;
+
+    if (o.type == OrderType::FOK) {
+        const Qty can = buy ? available(asks_, o.side, limit, o.qty) : available(bids_, o.side, limit, o.qty);
+        if (can < o.qty) {
+            out.push_back(Event::cancelled(o.id, o.side, o.price, o.qty, CancelReason::FokUnfillable));
+            return;
+        }
+    }
+
+    const Qty left = buy ? match(asks_, o.side, o.id, limit, o.qty, out)
+                         : match(bids_, o.side, o.id, limit, o.qty, out);
+    if (left == 0) return;
+
+    if (o.type == OrderType::Limit || o.type == OrderType::PostOnly) {
+        rest(o.side, o.id, o.price, left);
+    } else {
+        out.push_back(Event::cancelled(o.id, o.side, o.price, left, remainder_reason(o.type)));
+    }
+}
+
+void OrderBook::rest(Side side, OrderId id, Price price, Qty qty) {
+    auto place = [&](auto& book) {
+        Level& level = book[price];
+        level.orders.push_back({id, qty});  // back of the queue: newest, lowest priority
+        level.total += qty;
+        index_[id] = {side, price, std::prev(level.orders.end())};
+    };
+    if (side == Side::Buy) place(bids_); else place(asks_);
+}
+
+void OrderBook::erase_resting(const Locator& loc) {
+    auto drop = [&](auto& book) {
+        auto level_it = book.find(loc.price);
+        Level& level = level_it->second;
+        level.total -= loc.it->qty;
+        level.orders.erase(loc.it);
+        if (level.orders.empty()) book.erase(level_it);
+    };
+    if (loc.side == Side::Buy) drop(bids_); else drop(asks_);
+}
+
+// ---------------------------------------------------------------- public API
+
+void OrderBook::submit(const NewOrder& o, std::vector<Event>& out) {
+    if (index_.count(o.id)) {
+        out.push_back(Event::rejected(o.id, RejectReason::DuplicateId));
+        return;
+    }
+    if (o.qty <= 0) {
+        out.push_back(Event::rejected(o.id, RejectReason::InvalidQty));
+        return;
+    }
+    if (o.type != OrderType::Market && o.price <= 0) {
+        out.push_back(Event::rejected(o.id, RejectReason::InvalidPrice));
+        return;
+    }
+    if (o.type == OrderType::PostOnly) {
+        const auto opposite = o.side == Side::Buy ? best_ask() : best_bid();
+        if (opposite && crosses(o.side, o.price, *opposite)) {
+            out.push_back(Event::rejected(o.id, RejectReason::PostOnlyWouldCross));
+            return;
+        }
+    }
+    out.push_back(Event::accepted(o));
+    execute(o, out);
+}
+
+void OrderBook::cancel(OrderId id, std::vector<Event>& out) {
+    const auto it = index_.find(id);
+    if (it == index_.end()) {
+        out.push_back(Event::rejected(id, RejectReason::UnknownOrder));
+        return;
+    }
+    const Locator loc = it->second;
+    out.push_back(Event::cancelled(id, loc.side, loc.price, loc.it->qty, CancelReason::UserRequested));
+    erase_resting(loc);
+    index_.erase(it);
+}
+
+void OrderBook::modify(OrderId id, Price new_price, Qty new_qty, std::vector<Event>& out) {
+    const auto it = index_.find(id);
+    if (it == index_.end()) {
+        out.push_back(Event::rejected(id, RejectReason::UnknownOrder));
+        return;
+    }
+    if (new_qty <= 0) {
+        out.push_back(Event::rejected(id, RejectReason::InvalidQty));
+        return;
+    }
+    if (new_price <= 0) {
+        out.push_back(Event::rejected(id, RejectReason::InvalidPrice));
+        return;
+    }
+
+    const Locator loc = it->second;
+    if (new_price == loc.price && new_qty <= loc.it->qty) {
+        // Pure size reduction: edit in place, queue position untouched.
+        auto& level = (loc.side == Side::Buy ? bids_.find(loc.price)->second : asks_.find(loc.price)->second);
+        level.total -= loc.it->qty - new_qty;
+        loc.it->qty = new_qty;
+        out.push_back(Event::modified(id, loc.side, new_price, new_qty, true));
+        return;
+    }
+
+    // Price change or size increase: cancel and re-enter as a fresh limit order (may now cross).
+    erase_resting(loc);
+    index_.erase(it);
+    out.push_back(Event::modified(id, loc.side, new_price, new_qty, false));
+    execute({id, loc.side, OrderType::Limit, new_price, new_qty}, out);
+}
+
+// ---------------------------------------------------------------- queries
+
+std::optional<Price> OrderBook::best_bid() const {
+    if (bids_.empty()) return std::nullopt;
+    return bids_.begin()->first;
+}
+
+std::optional<Price> OrderBook::best_ask() const {
+    if (asks_.empty()) return std::nullopt;
+    return asks_.begin()->first;
+}
+
+Qty OrderBook::depth_at(Side side, Price price) const {
+    if (side == Side::Buy) {
+        const auto it = bids_.find(price);
+        return it == bids_.end() ? 0 : it->second.total;
+    }
+    const auto it = asks_.find(price);
+    return it == asks_.end() ? 0 : it->second.total;
+}
+
+Qty OrderBook::volume(Side side) const {
+    Qty sum = 0;
+    if (side == Side::Buy) {
+        for (const auto& [px, level] : bids_) sum += level.total;
+    } else {
+        for (const auto& [px, level] : asks_) sum += level.total;
+    }
+    return sum;
+}
+
+// ---------------------------------------------------------------- printing
+
+std::ostream& operator<<(std::ostream& os, const Event& e) {
+    const char* side = e.side == Side::Buy ? "BUY" : "SELL";
+    switch (e.type) {
+        case EventType::Accepted:
+            return os << "ACCEPTED #" << e.id << ' ' << side << ' ' << e.qty << " @ " << e.price;
+        case EventType::Trade:
+            return os << "TRADE    #" << e.id << " x #" << e.resting_id << ' ' << e.qty << " @ " << e.price;
+        case EventType::Cancel: {
+            static const char* why[] = {"-", "user", "market-remainder", "ioc-remainder", "fok-unfillable"};
+            return os << "CANCEL   #" << e.id << ' ' << e.qty << " (" << why[static_cast<int>(e.cancel_reason)] << ')';
+        }
+        case EventType::Modify:
+            return os << "MODIFY   #" << e.id << " -> " << e.qty << " @ " << e.price
+                      << (e.priority_kept ? " (keeps priority)" : " (re-entered)");
+        case EventType::Reject: {
+            static const char* why[] = {"-", "duplicate-id", "invalid-qty", "invalid-price", "unknown-order",
+                                        "post-only-would-cross"};
+            return os << "REJECT   #" << e.id << " (" << why[static_cast<int>(e.reject_reason)] << ')';
+        }
+    }
+    return os;
+}
+
+}  // namespace lob
