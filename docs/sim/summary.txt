@@ -1,0 +1,9 @@
+model:      lambda(d)=0.5/d^1 (d<=50), mu=0.4/side, theta=0.05, sizes 2 limit / 3 market, seed 1
+run:        40000 time units measured after 2000 warm-up, 365150 events, 0.17s wall (2.21 M events/s)
+mix:        52.3% limit, 8.8% market, 39.0% cancel
+spread:     mean 1.34 ticks
+depth:      mean 25.1 lots within 5 ticks of the touch (per side)
+fill rate:  25.4% of limit orders end by being filled, 74.6% by cancellation
+order/trade: 5.66 messages per trade (64538 trades, 96898 lots)
+impact:     mean 0.268 ticks per market order (n=32073, se 0.003)
+wrote:      sim/output/{timeseries,depth_profile,impact_by_size}.csv

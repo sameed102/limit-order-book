@@ -12,6 +12,7 @@ endif()
 
 option(LOB_BUILD_TESTS "Build the unit and randomized tests" ON)
 option(LOB_BUILD_BENCH "Build the benchmark" ON)
+option(LOB_BUILD_SIM "Build the order flow simulator" ON)
 option(LOB_SANITIZE "Build everything with AddressSanitizer + UBSan" OFF)
 
 if(LOB_SANITIZE)
@@ -37,4 +38,8 @@ endif()
 
 if(LOB_BUILD_BENCH)
   add_subdirectory(bench)
+endif()
+
+if(LOB_BUILD_SIM)
+  add_subdirectory(sim)
 endif()

@@ -25,6 +25,20 @@
 | 19 | 3 | Open-addressing id table (linear probing, Fibonacci hash, backward-shift delete, load <= 0.5) instead of a direct id-indexed array | A direct array is faster still but needs small dense ids and would let one huge id exhaust memory. The hash table takes any 64-bit id |
 | 20 | 3 | Kept `std::map` for price levels | After steps 1 and 2 it is only 0.4% of samples for rebalancing; a ladder needs a bounded price window, which changes what inputs the engine accepts |
 | 21 | 3 | Benchmark flow generated through a scratch book, with a depth controller | First attempt let the book drain to 3 resting orders, which made both engines look trivially fast. Cancels now hit live orders and depth stays around a thousand or two |
+| 22 | 4 | Gillespie (exact continuous-time) simulation of independent Poisson clocks | No discretization error, and per-level arrival rates map directly onto the CST model |
+| 23 | 4 | Arrival rate `k / d^alpha` by distance from mid, non-crossing limit orders only | Matches the brief; keeps every trade attributable to a market order |
+| 24 | 4 | Report both aggregate and per-window metrics, plus depth-by-distance and impact-by-size | Windows show behaviour over time; the two profile tables check the model structure against theory |
+| 25 | 4 | Plots are committed under `docs/sim/`; CSV output stays git-ignored | The README needs images; the CSVs are cheap to regenerate and byte-reproducible |
+| 26 | 4 | State volatility clustering as a *partial* failure with numbers, not "absent" | Measured lag-1 autocorrelation of absolute returns is 0.09-0.15, so a flat claim of no clustering would be false; it is short-lived, not absent |
+
+## Simulation notes (Stage 4)
+
+- **Why an event-driven simulation:** the CST model is defined in continuous time with independent Poisson clocks. Gillespie's algorithm is exact (no time-step bias) and needs only the total rate and a proportional pick. Cost per event is O(depth) to build the per-level rates (about 2M events/s here); a rate tree (Fenwick) would make it O(log depth) if that ever mattered.
+- **The engine is the system under test:** the simulator submits real orders and observes real events, so any engine bug would show up as a broken invariant. Its own bookkeeping (the live-order list used to pick cancel victims) is cross-checked against the engine every step in `tests/test_sim.cpp`.
+- **Distance is measured from mid, not from the opposite best**, as the task specified; the CST paper uses the opposite best quote. Both give arrivals concentrated near the touch.
+- **Limit orders never cross** by construction, so every limit order rests in full and every trade is caused by a market order. This keeps the order-to-trade and fill-rate metrics easy to interpret, and it means post-only and IOC/FOK are not exercised by this flow (the unit and differential tests cover them).
+- **Price impact is the immediate mid move per market order,** the simplest measure that varies over time. It is not a permanent-impact estimate.
+- **Honest limits** of the volatility analysis: the lag-1 autocorrelation of absolute returns was checked on three seeds and two window sizes, not a systematic study.
 
 ## Testing strategy (Stage 2)
 
@@ -69,6 +83,7 @@
 ## What I'd change at scale
 
 - Replace the remaining `std::map` with a contiguous ladder around the touch (the pooled queues and flat id table are already done), and reserve pool and table capacity at startup.
+- Calibrate the simulator (k, alpha, theta, mu) to real limit-order-book data, and add order-sign persistence and Hawkes-style clustering if realism of the flow matters.
 - Pin the thread and use a cycle-accurate clock (TSC) to measure sub-50 ns latencies; measure on x86 Linux with `perf`.
 - Sequence numbers and a timestamp on every event, with an append-only journal for replay and recovery.
 - Shard by instrument; keep one writer thread per book rather than locking.
