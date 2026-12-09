@@ -50,10 +50,18 @@ private:
             ASSERT_LE(it->qty, r->second.qty);
             ASSERT_LE(it->qty, qty);
             if (type != OrderType::Market) {
-                if (side == Side::Buy) ASSERT_LE(it->price, limit); else ASSERT_GE(it->price, limit);
+                if (side == Side::Buy) {
+                    ASSERT_LE(it->price, limit);
+                } else {
+                    ASSERT_GE(it->price, limit);
+                }
             }
             if (any_trade) {  // price priority: never a worse price than the previous fill
-                if (side == Side::Buy) ASSERT_GE(it->price, last_px); else ASSERT_LE(it->price, last_px);
+                if (side == Side::Buy) {
+                    ASSERT_GE(it->price, last_px);
+                } else {
+                    ASSERT_LE(it->price, last_px);
+                }
             }
             any_trade = true;
             last_px = it->price;
@@ -69,7 +77,9 @@ private:
             ASSERT_EQ(++it, end);
             ASSERT_NE(type, OrderType::Limit);
             ASSERT_NE(type, OrderType::PostOnly);
-            if (type == OrderType::FOK) ASSERT_FALSE(any_trade) << "FOK must not partially fill";
+            if (type == OrderType::FOK) {
+                ASSERT_FALSE(any_trade) << "FOK must not partially fill";
+            }
         }
         if (qty > 0) {
             ASSERT_TRUE(type == OrderType::Limit || type == OrderType::PostOnly);
@@ -159,9 +169,15 @@ TEST(Invariants, RandomFlowKeepsBookConsistent) {
             const auto ba = book.best_ask();
             ASSERT_EQ(bb.has_value(), !depth[0].empty());
             ASSERT_EQ(ba.has_value(), !depth[1].empty());
-            if (bb) ASSERT_EQ(*bb, depth[0].rbegin()->first);
-            if (ba) ASSERT_EQ(*ba, depth[1].begin()->first);
-            if (bb && ba) ASSERT_LT(*bb, *ba) << "crossed book, seed " << seed << " step " << step;
+            if (bb) {
+                ASSERT_EQ(*bb, depth[0].rbegin()->first);
+            }
+            if (ba) {
+                ASSERT_EQ(*ba, depth[1].begin()->first);
+            }
+            if (bb && ba) {
+                ASSERT_LT(*bb, *ba) << "crossed book, seed " << seed << " step " << step;
+            }
         }
     }
 }
