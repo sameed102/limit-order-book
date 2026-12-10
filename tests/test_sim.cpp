@@ -53,7 +53,9 @@ TEST(Simulator, BookStaysConsistentAndLimitOrdersNeverTrade) {
         const OrderBook& b = sim.book();
         ASSERT_EQ(b.order_count(), sim.live_orders());
         ASSERT_EQ(b.volume(Side::Buy) + b.volume(Side::Sell), sim.tracked_volume());
-        if (b.best_bid() && b.best_ask()) ASSERT_LT(*b.best_bid(), *b.best_ask());
+        if (b.best_bid() && b.best_ask()) {
+            ASSERT_LT(*b.best_bid(), *b.best_ask());
+        }
     }
 }
 
